@@ -1,0 +1,25 @@
+{
+  "market_regimes": {
+    "rows": 18,
+    "regimes": 3
+  },
+  "rate_model_sensitivity": {
+    "scenarios": 5,
+    "paths_per_scenario": 5000
+  },
+  "saccr_mpor": {
+    "reconciliations": 30,
+    "max_difference": 4.59462171420455e-07
+  },
+  "funding_break_even": {
+    "scenarios": 2,
+    "roots_bp": [
+      51.46731271131343,
+      19.162097892625546
+    ]
+  },
+  "pla_deterioration": {
+    "grid_points": 21,
+    "first_red_error_scale": 0.5
+  }
+}

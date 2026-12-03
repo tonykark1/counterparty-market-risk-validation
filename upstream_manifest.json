@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "market-risk-engine",
+    "commit": "2386e2509bd2f1f08649ec036cc4fed56452f48d"
+  },
+  {
+    "repository": "counterparty-exposure-engine",
+    "commit": "4a9b6476bfb1b2e995e692072a594088fcd01fa4"
+  },
+  {
+    "repository": "baselkit",
+    "commit": "52293ef9dfd9d260a0e954460945a7356843d18d"
+  },
+  {
+    "repository": "xva-calculator",
+    "commit": "568384c6f0bee82db232c290599967a1bb9290eb"
+  },
+  {
+    "repository": "frtb-ima-risk-monitor",
+    "commit": "4395993dd10d740de3fa9e982b20c52a7fe18326"
+  }
+]

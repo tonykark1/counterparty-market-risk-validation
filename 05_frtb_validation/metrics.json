@@ -1,0 +1,18 @@
+{
+  "current_ES10_USD": 339193.46500480507,
+  "LH_ES_USD": 356250.19316568185,
+  "reduced_current_ES_USD": 387723.05279703235,
+  "stress_ES_USD": 833338.0038498464,
+  "stress_start": "2019-03-27",
+  "stress_end": "2020-03-23",
+  "stress_scaling_ratio": 2.1493124998324187,
+  "stress_scaled_ES_USD": 765692.9932387137,
+  "HS_VaR99_exceptions_250": 4,
+  "PLA_proxy_zone": "green",
+  "liquidity_horizons": {
+    "SPY": 10,
+    "TLT": 10,
+    "GLD": 20,
+    "FXE": 10
+  }
+}

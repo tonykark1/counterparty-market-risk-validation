@@ -1,0 +1,3 @@
+scenario,BCVA_net_cost,funding_exposure_annuity,break_even_funding_bp,nonnegative_root,residual_at_root
+Uncollateralised,-43003.019509615624,8355404.089353746,51.46731271131343,True,0.0
+CSA,-5467.516686304221,2853297.544424075,19.162097892625546,True,0.0

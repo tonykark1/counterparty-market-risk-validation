@@ -1,0 +1,6 @@
+factor,observations,min_observations_90d,frequency_pass,price_eligibility,finding
+SPY,250,60,True,UNVERIFIED,WARN
+TLT,250,60,True,UNVERIFIED,WARN
+GLD,250,60,True,UNVERIFIED,WARN
+FXE,250,60,True,UNVERIFIED,WARN
+Controlled sparse factor (injected),10,2,False,TEST INPUT,FAIL

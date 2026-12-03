@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02_counterparty_exposure</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#183047;font:15px system-ui,sans-serif}header{background:#112c42;color:white;padding:36px 6vw}header small{color:#67d8d0;letter-spacing:2px;font-size:12px}h1{font-size:34px;margin:12px 0}h2{font-size:23px;margin:0 0 14px}p{line-height:1.6}header p{max-width:900px;color:#bfd0df}nav{display:flex;gap:8px;padding:20px 6vw;background:white;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}button,select{border:1px solid #cad8e3;background:white;color:#183047;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button.active{background:#087e8b;color:white;border-color:#087e8b}main{max-width:1350px;margin:28px auto;padding:0 24px}.panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card,.box{background:white;border:1px solid #dfe7ef;border-radius:10px;padding:24px}.card strong{font-size:28px;display:block;margin-top:8px}.card span{color:#647789;font-size:13px}.box{margin:20px 0}label{display:inline-block;margin:8px 16px 8px 0}.note{background:#fff5df;border-left:4px solid #d6a13b;padding:14px 18px;color:#675127;border-radius:4px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0}a{color:#087e8b;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;border-bottom:2px solid #bfd1df;padding:12px 10px;white-space:nowrap;color:#526b80}td{padding:11px 10px;border-bottom:1px solid #e7edf2}tr:hover{background:#f5f9fc}.PASS{color:#137454;font-weight:700}.WARN{color:#ad730f;font-weight:700}.FAIL{color:#bd3c40;font-weight:700}.chart{width:100%;height:auto;min-height:220px}.legend{display:flex;gap:24px;margin:12px 0;color:#536b7c}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px;color:#62778a;padding:24px 0 40px}article{max-width:1100px;margin:40px auto;padding:24px;background:white}article img{max-width:100%}article table{display:block;overflow:auto}code{background:#edf2f6;padding:2px 4px}</style><article><a href="../index.html">← Dashboard</a><h1>Counterparty risk — Hull-White exposure</h1>
+<p>Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.</p>
+<p>Eight assumed USD swaps, $1.085bn gross notional, inherited from the starting portfolio. The book is illustrative; all Treasury curve observations are real. Curve date 2025-12-31. Upstream curve bootstrap, exact joint state/integral simulation, swap valuation, CSA, netting and diagnostic routines are reused through HistoricalExposureEngine.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">epe</th>
+<th style="text-align: right;">eepe_1y</th>
+<th style="text-align: right;">peak_pfe</th>
+<th style="text-align: right;">max_ee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: right;">6.9938e+05</td>
+<td style="text-align: right;">6.3706e+05</td>
+<td style="text-align: right;">1.0903e+07</td>
+<td style="text-align: right;">2.7744e+06</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">2.3971e+05</td>
+<td style="text-align: right;">3.7649e+05</td>
+<td style="text-align: right;">2.2036e+06</td>
+<td style="text-align: right;">6.187e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">No netting</td>
+<td style="text-align: right;">7.9598e+06</td>
+<td style="text-align: right;">1.1321e+07</td>
+<td style="text-align: right;">4.9238e+07</td>
+<td style="text-align: right;">1.7517e+07</td>
+</tr>
+</tbody>
+</table>
+<h2>Validation</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">check</th>
+<th style="text-align: right;">value</th>
+<th style="text-align: right;">limit</th>
+<th style="text-align: left;">status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Initial marks vs closed form (bp notional)</td>
+<td style="text-align: right;">2.7756e-13</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Martingale mean absolute error (bp)</td>
+<td style="text-align: right;">0.057107</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Netting EPE exceeds standalone sum</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Independent analytic initial trade marks are reconciled to simulated t=0 marks. Discounted bond martingale results are supplied for every tested pair. These are implementation checks, not independent vendor price validation. Inspect errors relative to Monte Carlo standard errors as well as the 5bp average threshold; individual pairs can have larger noise.</p>
+<h2>Methodology and assumptions</h2>
+<p>Treasury par yields are bootstrapped to discount factors, not treated as zero rates. Single-curve Treasury discount/projection is a proxy; actual USD swaps require OIS and appropriate projection/market conventions. Hull-White sigma = 0.008928 rate units/sqrt(year), from 2023-2025 daily 1y Treasury changes. Mean reversion 0.10/year is assumed. This is <strong>historical-proxy calibration</strong>, not a fit to risk-neutral swaption prices. No illustrative swaption grid enters this run. Recovery 40%; corporate spread proxies used only for attached XVA calculations.</p>
+<p>Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life; EEPE is a running-maximum average over year one. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.</p>
+<h2>Monte Carlo convergence</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">n_paths</th>
+<th style="text-align: right;">horizon</th>
+<th style="text-align: right;">pfe_mean</th>
+<th style="text-align: right;">single_run_pfe_sd</th>
+<th style="text-align: right;">eight_run_mean_se</th>
+<th style="text-align: right;">relative_error_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.2257e+06</td>
+<td style="text-align: right;">4.6806e+05</td>
+<td style="text-align: right;">1.6548e+05</td>
+<td style="text-align: right;">5.0734</td>
+</tr>
+<tr>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.2111e+06</td>
+<td style="text-align: right;">1.3858e+05</td>
+<td style="text-align: right;">48994</td>
+<td style="text-align: right;">1.5045</td>
+</tr>
+<tr>
+<td style="text-align: right;">20000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.2684e+06</td>
+<td style="text-align: right;">87692</td>
+<td style="text-align: right;">31004</td>
+<td style="text-align: right;">0.94614</td>
+</tr>
+</tbody>
+</table>
+<p>Eight independent seeds per size. single_run_pfe_sd estimates dispersion of one run; eight_run_mean_se = SD/sqrt(8) is precision of the mean across runs. The upstream description conflated them; labels here are corrected. A finite study need not decline monotonically. Increase independent batches before making a convergence-rate claim.</p>
+<h2>Limitations and remediation</h2>
+<p>One factor cannot represent independent curve twists. Historical sigma and assumed mean reversion do not identify a market price of risk. No real trade book, OIS curve or licensed option surface was supplied. Validate with independent pricing, actual CSA terms and a market swaption surface before using for transaction decisions. 252 business days is a modelling year convention; regulatory SA-CCR uses 250 in Project 3.</p>
+<p><img alt="Exposure" src="exposure.png" /></p>
+<!-- EXTENSION -->
+
+<h2>Extension — challenge mean reversion and rate volatility</h2>
+<p>Five scenarios use <strong>5,000 antithetic paths each</strong>, all with seed 20251112 and the same curve, trades and CSA. This base is a separate lower-path sensitivity run; the original 20,000-path headline is preserved. Mean reversion is varied from 0.03 to 0.30/year; historical sigma is scaled by 0.75 and 1.25. These are assumed model challenges, not observed market quotes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">paths</th>
+<th style="text-align: right;">mean_reversion</th>
+<th style="text-align: right;">sigma_scale</th>
+<th style="text-align: right;">netted_epe</th>
+<th style="text-align: right;">csa_epe</th>
+<th style="text-align: right;">peak_pfe</th>
+<th style="text-align: right;">epe_mc_se</th>
+<th style="text-align: right;">epe_change_vs_base</th>
+<th style="text-align: right;">paired_change_se</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Base</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7.0609e+05</td>
+<td style="text-align: right;">2.3991e+05</td>
+<td style="text-align: right;">1.1113e+07</td>
+<td style="text-align: right;">9325.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Slow mean reversion</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0226e+06</td>
+<td style="text-align: right;">2.7997e+05</td>
+<td style="text-align: right;">1.1866e+07</td>
+<td style="text-align: right;">17199</td>
+<td style="text-align: right;">3.1649e+05</td>
+<td style="text-align: right;">8232.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fast mean reversion</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.4329e+05</td>
+<td style="text-align: right;">1.4657e+05</td>
+<td style="text-align: right;">8.0083e+06</td>
+<td style="text-align: right;">2970.8</td>
+<td style="text-align: right;">-3.6279e+05</td>
+<td style="text-align: right;">6998.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lower rate volatility</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">4.7021e+05</td>
+<td style="text-align: right;">1.9101e+05</td>
+<td style="text-align: right;">8.6725e+06</td>
+<td style="text-align: right;">6073.5</td>
+<td style="text-align: right;">-2.3588e+05</td>
+<td style="text-align: right;">3333.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Higher rate volatility</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">9.5977e+05</td>
+<td style="text-align: right;">2.7986e+05</td>
+<td style="text-align: right;">1.3575e+07</td>
+<td style="text-align: right;">12590</td>
+<td style="text-align: right;">2.5368e+05</td>
+<td style="text-align: right;">3309.8</td>
+</tr>
+</tbody>
+</table>
+<p>EPE uncertainty averages pathwise positive exposure with the same time weights as the engine. Antithetic pairs are sampling units. Paired change SE uses common random draws against the 5,000-path base; the estimate +/-1.96 SE is an approximate Monte Carlo interval conditional on the model assumptions. It excludes calibration and market-data uncertainty. PFE uncertainty remains separately assessed by the original convergence study.</p>
+<p><img alt="Rate sensitivity" src="rate_model_sensitivity.png" /></p>
+<!-- LIBRARY_EXPANSION -->
+
+<h2>Library expansion — native hazard bootstrap and credit term structures</h2>
+<p>Added 19 November 2026; original historical cutoff retained.</p>
+<p>The engine's <strong>par-CDS hazard bootstrap and CVA integrator</strong> are now used directly. Two 1/3/5/10/15-year term structures per entity are constructed: flat spreads, and assumed 0.8/0.9/1.0/1.1/1.2 multiples of each observed bond-yield spread proxy. They are <strong>synthetic CDS inputs</strong>, not observed or executable CDS quotes. This isolates credit-term-structure effects while preserving the real Treasury curve and simulated exposures.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">shape</th>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">CVA</th>
+<th style="text-align: right;">bilateral_CVA</th>
+<th style="text-align: right;">DVA</th>
+<th style="text-align: right;">BCVA</th>
+<th style="text-align: right;">unilateral_difference</th>
+<th style="text-align: right;">bilateral_difference</th>
+<th style="text-align: right;">DVA_difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Flat spread</td>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: right;">87675</td>
+<td style="text-align: right;">83817</td>
+<td style="text-align: right;">1.2404e+05</td>
+<td style="text-align: right;">-40228</td>
+<td style="text-align: right;">1.4552e-11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flat spread</td>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">29638</td>
+<td style="text-align: right;">28286</td>
+<td style="text-align: right;">33112</td>
+<td style="text-align: right;">-4825.7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.638e-12</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Upward spread</td>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: right;">1.007e+05</td>
+<td style="text-align: right;">95593</td>
+<td style="text-align: right;">1.4542e+05</td>
+<td style="text-align: right;">-49826</td>
+<td style="text-align: right;">1.4552e-11</td>
+<td style="text-align: right;">2.9104e-11</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Upward spread</td>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">33858</td>
+<td style="text-align: right;">32009</td>
+<td style="text-align: right;">38520</td>
+<td style="text-align: right;">-6511.1</td>
+<td style="text-align: right;">7.276e-12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.276e-12</td>
+</tr>
+</tbody>
+</table>
+<p>All 20 input quotes are repriced with a separately coded quarterly-premium/monthly-protection calculation; maximum error 3.56e-12bp. Native unilateral/bilateral CVA and DVA are checked against independently expressed midpoint sums. Agreement verifies implementation of the same discretisation, not market calibration. Midpoint integration differs from Project 4's right-endpoint convention, and bilateral midpoint survival is an approximation, so no exact equality with that project's original totals is asserted. CSVs preserve the assumed quotes, fitted hazards and all reconciliation differences.</p></article></html>

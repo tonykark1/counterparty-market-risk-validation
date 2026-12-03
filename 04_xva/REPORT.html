@@ -1,0 +1,317 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04_xva</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#183047;font:15px system-ui,sans-serif}header{background:#112c42;color:white;padding:36px 6vw}header small{color:#67d8d0;letter-spacing:2px;font-size:12px}h1{font-size:34px;margin:12px 0}h2{font-size:23px;margin:0 0 14px}p{line-height:1.6}header p{max-width:900px;color:#bfd0df}nav{display:flex;gap:8px;padding:20px 6vw;background:white;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}button,select{border:1px solid #cad8e3;background:white;color:#183047;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button.active{background:#087e8b;color:white;border-color:#087e8b}main{max-width:1350px;margin:28px auto;padding:0 24px}.panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card,.box{background:white;border:1px solid #dfe7ef;border-radius:10px;padding:24px}.card strong{font-size:28px;display:block;margin-top:8px}.card span{color:#647789;font-size:13px}.box{margin:20px 0}label{display:inline-block;margin:8px 16px 8px 0}.note{background:#fff5df;border-left:4px solid #d6a13b;padding:14px 18px;color:#675127;border-radius:4px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0}a{color:#087e8b;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;border-bottom:2px solid #bfd1df;padding:12px 10px;white-space:nowrap;color:#526b80}td{padding:11px 10px;border-bottom:1px solid #e7edf2}tr:hover{background:#f5f9fc}.PASS{color:#137454;font-weight:700}.WARN{color:#ad730f;font-weight:700}.FAIL{color:#bd3c40;font-weight:700}.chart{width:100%;height:auto;min-height:220px}.legend{display:flex;gap:24px;margin:12px 0;color:#536b7c}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px;color:#62778a;padding:24px 0 40px}article{max-width:1100px;margin:40px auto;padding:24px;background:white}article img{max-width:100%}article table{display:block;overflow:auto}code{background:#edf2f6;padding:2px 4px}</style><article><a href="../index.html">← Dashboard</a><h1>Derivatives valuation — CVA, DVA and funding</h1>
+<p>Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">unilateral_CVA</th>
+<th style="text-align: right;">bilateral_CVA</th>
+<th style="text-align: right;">DVA_benefit</th>
+<th style="text-align: right;">BCVA_net_cost</th>
+<th style="text-align: right;">FVA_cost</th>
+<th style="text-align: right;">unilateral_DVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: right;">84718</td>
+<td style="text-align: right;">81054</td>
+<td style="text-align: right;">1.2406e+05</td>
+<td style="text-align: right;">-43003</td>
+<td style="text-align: right;">41777</td>
+<td style="text-align: right;">1.3984e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">28807</td>
+<td style="text-align: right;">27512</td>
+<td style="text-align: right;">32979</td>
+<td style="text-align: right;">-5467.5</td>
+<td style="text-align: right;">14266</td>
+<td style="text-align: right;">37110</td>
+</tr>
+</tbody>
+</table>
+<p>20,000 simulated paths from Project 2, same swaps and CSA. Curve and credit-proxy date 2025-12-31. Counterparty spread proxy 111.0bp; own 56.0bp. Constant hazards spread/(1-recovery); recovery 40%. Moody Baa/Aaa yields minus 20y Treasury are observed <strong>bond-spread proxies</strong>, not single-name CDS or risk-neutral default curves. Mean reversion and historical sigma remain modelling assumptions. Funding spread 50bp is assumed.</p>
+<h2>Benchmark reconciliation and time-grid challenge</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: left;">measure</th>
+<th style="text-align: right;">independent</th>
+<th style="text-align: right;">upstream</th>
+<th style="text-align: right;">difference</th>
+<th style="text-align: left;">status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: left;">Unilateral CVA</td>
+<td style="text-align: right;">84718</td>
+<td style="text-align: right;">84718</td>
+<td style="text-align: right;">1.4552e-11</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: left;">Unilateral DVA</td>
+<td style="text-align: right;">1.3984e+05</td>
+<td style="text-align: right;">1.3984e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: left;">FVA</td>
+<td style="text-align: right;">41777</td>
+<td style="text-align: right;">41777</td>
+<td style="text-align: right;">7.276e-12</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: left;">CVA trapezoid vs endpoint (discretisation)</td>
+<td style="text-align: right;">88097</td>
+<td style="text-align: right;">84718</td>
+<td style="text-align: right;">3378.4</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">Unilateral CVA</td>
+<td style="text-align: right;">28807</td>
+<td style="text-align: right;">28807</td>
+<td style="text-align: right;">3.638e-12</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">Unilateral DVA</td>
+<td style="text-align: right;">37110</td>
+<td style="text-align: right;">37110</td>
+<td style="text-align: right;">7.276e-12</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">FVA</td>
+<td style="text-align: right;">14266</td>
+<td style="text-align: right;">14266</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">CVA trapezoid vs endpoint (discretisation)</td>
+<td style="text-align: right;">29782</td>
+<td style="text-align: right;">28807</td>
+<td style="text-align: right;">974.82</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+</tbody>
+</table>
+<p>The upstream xva-calculator CVA/DVA/FVA classes are used with already pathwise-discounted exposure means and unit discount factors. This preserves E[D E+] rather than multiplying E[D] by E[E+], which generally drops rate/exposure dependence. An independently coded scalar interval loop reconciles the library's endpoint convention. Bilateral CVA and DVA condition on first default: for independent constant hazards, mass_i = (S_joint(t_prev)-S_joint(t_i))*lambda_party/(lambda_c+lambda_o). Positive BCVA is a cost; DVA is shown as a positive benefit. Funding is a standalone unsecured positive-exposure cost illustration, not a complete arbitrage-free additive valuation.</p>
+<p>The trapezoid comparison changes exposure quadrature, not default masses. A nonzero difference is retained as WARN; endpoint agreement alone does not validate time discretisation. Market calibration and independent vendor marks remain unavailable.</p>
+<h2>Wrong-way risk challenge</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">beta</th>
+<th style="text-align: right;">bilateral_CVA</th>
+<th style="text-align: right;">mc_se</th>
+<th style="text-align: right;">terminal_joint_survival</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">81054</td>
+<td style="text-align: right;">514.62</td>
+<td style="text-align: right;">0.65869</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.5063e+05</td>
+<td style="text-align: right;">1500.8</td>
+<td style="text-align: right;">0.66026</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.3332e+05</td>
+<td style="text-align: right;">3009.8</td>
+<td style="text-align: right;">0.66916</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">27512</td>
+<td style="text-align: right;">99.038</td>
+<td style="text-align: right;">0.65869</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">52234</td>
+<td style="text-align: right;">247.16</td>
+<td style="text-align: right;">0.66021</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">81208</td>
+<td style="text-align: right;">450.25</td>
+<td style="text-align: right;">0.66642</td>
+</tr>
+</tbody>
+</table>
+<p>Assumed path intensity lambda_i = lambda_base * exp(beta<em>z_i)/cross-sectional mean(exp(beta</em>z_i)), with z the standardised signed exposure clipped at +/-4. Beta=0 recovers independent first-to-default CVA. Beta&gt;0 raises default intensity in high-exposure states. Pathwise survival evolves with intensities and therefore its unconditional curve can change despite instantaneous mean normalisation. This is a transparent sensitivity, <strong>not calibrated WWR</strong>; terminal joint survival is reported so the change is visible. Monte Carlo SE treats antithetic pairs as independent sampling units. No WWR result should be interpreted as a real counterparty price.</p>
+<h2>Findings and remediation</h2>
+<p>PASS: unilateral CVA/DVA and funding reconcile against the upstream formulas. WARN: broad credit buckets, flat hazard, constant recovery, historical rate volatility and assumed funding; single-curve Treasury valuation; coarse reporting-grid integration. WWR scenarios are assumptions. Obtain OIS/projection curves, market swaption prices, executable single-name CDS and funding curves; refine exposure dates and reconcile to an external engine. MVA/KVA are omitted because no initial-margin or capital funding policy was supplied.</p>
+<p><img alt="Attribution" src="attribution.png" /></p>
+<!-- EXTENSION -->
+
+<h2>Extension — funding break-even analysis</h2>
+<p>Solve <strong>BCVA net cost + funding spread × discounted positive-exposure annuity = 0</strong> using the same endpoint convention as the validated FVA calculator. Positive BCVA means cost; positive DVA offsets it. The signed root is -BCVA/annuity; a negative root would mean no nonnegative break-even funding spread. Zero annuity makes the root unavailable, rather than zero.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">BCVA_net_cost</th>
+<th style="text-align: right;">funding_exposure_annuity</th>
+<th style="text-align: right;">break_even_funding_bp</th>
+<th style="text-align: left;">nonnegative_root</th>
+<th style="text-align: right;">residual_at_root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Uncollateralised</td>
+<td style="text-align: right;">-43003</td>
+<td style="text-align: right;">8.3554e+06</td>
+<td style="text-align: right;">51.467</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">-5467.5</td>
+<td style="text-align: right;">2.8533e+06</td>
+<td style="text-align: right;">19.162</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The CSV curve spans assumed funding spreads from 0 to 200bp. This combined-cost diagnostic is an arithmetic challenge of the existing illustrative components; it is not a complete fair-value adjustment, funding policy, executable credit spread or transaction recommendation. Actual funding/credit overlap and double counting require a consistent valuation framework.</p>
+<p><img alt="Funding break-even" src="funding_break_even.png" /></p>
+<!-- LIBRARY_EXPANSION -->
+
+<h2>Library expansion — native initial margin, MVA and KVA calculators</h2>
+<p>Added 19 November 2026; original historical cutoff retained.</p>
+<p>Three further library calculators are now exercised. <strong>InitialMargin</strong> uses its simple method: IM=1.5×EE of the supplied exposure matrix. <strong>MVACalculator</strong> funds that deterministic proxy profile at assumed 25/50/100bp. CSA inputs therefore generate a residual-exposure-based IM proxy, not a contractual determination of posted IM. No SIMM, cleared-margin, actual 10-day P&amp;L-change calibration or eligible-margin treatment is claimed.</p>
+<p><strong>KVACalculator</strong> uses the original same-swap-book SA-CCR EAD at inception, scaled by surviving gross swap notional as trades mature; this is an assumed EAD runoff profile, not future recalculated SA-CCR. Capital ratio8% and hurdle8/10/12% are explicit assumptions; the ratio is simply applied to EAD, without a separately derived counterparty risk weight or full capital stack. Expected discount factors fund the deterministic assumed profiles. These proxy costs are reported separately rather than added to a supposed all-in fair value.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: left;">measure</th>
+<th style="text-align: right;">funding_spread_bp</th>
+<th style="text-align: right;">cost_of_capital</th>
+<th style="text-align: right;">library_value</th>
+<th style="text-align: right;">independent_value</th>
+<th style="text-align: right;">difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">30729</td>
+<td style="text-align: right;">30729</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">61458</td>
+<td style="text-align: right;">61458</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">1.2292e+05</td>
+<td style="text-align: right;">1.2292e+05</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">10415</td>
+<td style="text-align: right;">10415</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">20830</td>
+<td style="text-align: right;">20830</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">MVA proxy</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">41661</td>
+<td style="text-align: right;">41661</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shared assumed runoff</td>
+<td style="text-align: left;">KVA proxy</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1.9077e+05</td>
+<td style="text-align: right;">1.9077e+05</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shared assumed runoff</td>
+<td style="text-align: left;">KVA proxy</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">2.3846e+05</td>
+<td style="text-align: right;">2.3846e+05</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shared assumed runoff</td>
+<td style="text-align: left;">KVA proxy</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">2.8615e+05</td>
+<td style="text-align: right;">2.8615e+05</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Every value reconciles to an independently expressed interval sum. The grid starts at t=0 with zero integration width there, follows the prior endpoint convention, and IM/capital runoff inputs are saved by horizon. Implementation checks do not validate the policy assumptions.</p></article></html>

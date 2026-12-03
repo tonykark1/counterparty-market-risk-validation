@@ -1,0 +1,472 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01_market_risk</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#183047;font:15px system-ui,sans-serif}header{background:#112c42;color:white;padding:36px 6vw}header small{color:#67d8d0;letter-spacing:2px;font-size:12px}h1{font-size:34px;margin:12px 0}h2{font-size:23px;margin:0 0 14px}p{line-height:1.6}header p{max-width:900px;color:#bfd0df}nav{display:flex;gap:8px;padding:20px 6vw;background:white;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}button,select{border:1px solid #cad8e3;background:white;color:#183047;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button.active{background:#087e8b;color:white;border-color:#087e8b}main{max-width:1350px;margin:28px auto;padding:0 24px}.panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card,.box{background:white;border:1px solid #dfe7ef;border-radius:10px;padding:24px}.card strong{font-size:28px;display:block;margin-top:8px}.card span{color:#647789;font-size:13px}.box{margin:20px 0}label{display:inline-block;margin:8px 16px 8px 0}.note{background:#fff5df;border-left:4px solid #d6a13b;padding:14px 18px;color:#675127;border-radius:4px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0}a{color:#087e8b;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;border-bottom:2px solid #bfd1df;padding:12px 10px;white-space:nowrap;color:#526b80}td{padding:11px 10px;border-bottom:1px solid #e7edf2}tr:hover{background:#f5f9fc}.PASS{color:#137454;font-weight:700}.WARN{color:#ad730f;font-weight:700}.FAIL{color:#bd3c40;font-weight:700}.chart{width:100%;height:auto;min-height:220px}.legend{display:flex;gap:24px;margin:12px 0;color:#536b7c}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px;color:#62778a;padding:24px 0 40px}article{max-width:1100px;margin:40px auto;padding:24px;background:white}article img{max-width:100%}article table{display:block;overflow:auto}code{background:#edf2f6;padding:2px 4px}</style><article><a href="../index.html">← Dashboard</a><h1>Market risk — daily forecasts and validation</h1>
+<p>Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.</p>
+<p>Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are assumed positions in real traded ETFs. Yahoo adjusted closes, complete-case alignment; data quality in ../data/quality.json. Retrospectively downloaded adjusted history is not a point-in-time vendor archive.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: right;">days</th>
+<th style="text-align: right;">exceptions</th>
+<th style="text-align: right;">kupiec_p</th>
+<th style="text-align: right;">independence_p</th>
+<th style="text-align: right;">conditional_coverage_p</th>
+<th style="text-align: right;">FZ0</th>
+<th style="text-align: left;">finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">0.062554</td>
+<td style="text-align: right;">0.095853</td>
+<td style="text-align: right;">0.044123</td>
+<td style="text-align: right;">-4.2167</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">0.00013188</td>
+<td style="text-align: right;">0.0089073</td>
+<td style="text-align: right;">2.1922e-05</td>
+<td style="text-align: right;">-3.912</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">0.025435</td>
+<td style="text-align: right;">0.042625</td>
+<td style="text-align: right;">0.010545</td>
+<td style="text-align: right;">-4.2238</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.00094509</td>
+<td style="text-align: right;">0.0050711</td>
+<td style="text-align: right;">8.3302e-05</td>
+<td style="text-align: right;">-3.973</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0.13761</td>
+<td style="text-align: right;">0.004412</td>
+<td style="text-align: right;">0.0057692</td>
+<td style="text-align: right;">-4.0485</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.77767</td>
+<td style="text-align: right;">7.0218e-05</td>
+<td style="text-align: right;">0.00035537</td>
+<td style="text-align: right;">-3.6941</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+</tbody>
+</table>
+<p>Each day uses only the preceding 500 returns. GJR-GARCH-t parameters refit every 20 observations; the conditional variance updates daily. Upstream fallback specifications are recorded in every forecast. EWMA lambda 0.94 and weights were fixed for this study. The 99% VaR and 97.5% ES are both supplied; FZ0 uses a matching VaR/ES confidence pair. Lower scores are better. PASS means no rejection by coverage tests at 5%, not proof of correctness. Small tail counts limit test power; multiple comparisons are unadjusted. No model is selected as a champion after seeing these results.</p>
+<h2>Last scored daily report</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: right;">VaR_USD</th>
+<th style="text-align: right;">ES_USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.4024e+05</td>
+<td style="text-align: right;">1.9401e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.0614e+05</td>
+<td style="text-align: right;">1.216e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.3451e+05</td>
+<td style="text-align: right;">1.6983e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">1.5472e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">89423</td>
+<td style="text-align: right;">1.0666e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">1.0506e+05</td>
+<td style="text-align: right;">1.3843e+05</td>
+</tr>
+</tbody>
+</table>
+<p>The next-business-day file is unscored and uses all data through the cutoff. The generic business-day label excludes weekends only; exchange holidays require a trading calendar. Re-run the script with an updated snapshot to generate daily reports; no unattended task has been scheduled.</p>
+<h2>Stress tests</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: left;">first</th>
+<th style="text-align: left;">last</th>
+<th style="text-align: right;">pnl_usd</th>
+<th style="text-align: right;">days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">COVID</td>
+<td style="text-align: left;">2020-02-19</td>
+<td style="text-align: left;">2020-03-23</td>
+<td style="text-align: right;">-1.0966e+06</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;">2022 rate shock</td>
+<td style="text-align: left;">2022-01-03</td>
+<td style="text-align: left;">2022-10-14</td>
+<td style="text-align: right;">-2.2559e+06</td>
+<td style="text-align: right;">198</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hypothetical joint shock</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">-1.55e+06</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Historical stresses compound daily rebalanced portfolio returns. Hypothetical shock is a one-step linear scenario, not a forecast. Window sensitivity covers 250/500/750 observations.</p>
+<h2>Validation and limitations</h2>
+<p>Training timestamps are asserted strictly earlier than forecast timestamps; finite estimates and at least 500 out-of-sample days are required. See automated tests for future-data perturbation. Market data are a single-provider snapshot; adjusted prices can be revised. ETF returns include implementation and distribution effects and are proxies for risk factors. No options/full revaluation, transaction costs, liquidity impact or independent vendor reconciliation. ES scoring is comparative; no universal ES-test critical value is claimed. Remediation: obtain point-in-time vendor data and test a locked model on an untouched later period.</p>
+<p><img alt="Backtest" src="backtest.png" /></p>
+<!-- EXTENSION -->
+
+<h2>Extension — where the forecasts fail</h2>
+<p>A volatility regime is assigned <strong>before each forecast outcome</strong>: preceding 20-day return volatility divided by the expanding median of earlier such volatilities (minimum 252 observations). High &gt;=1.50; low &lt;=0.75; otherwise normal. Boundaries were fixed for this challenge. Future-data perturbation is tested. This is a diagnostic segmentation, not a newly selected trading model.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: left;">regime</th>
+<th style="text-align: right;">days</th>
+<th style="text-align: right;">exceptions</th>
+<th style="text-align: right;">exception_rate</th>
+<th style="text-align: right;">nominal_rate</th>
+<th style="text-align: right;">exact_binomial_p</th>
+<th style="text-align: right;">FZ0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">High volatility</td>
+<td style="text-align: right;">603</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.018242</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.059581</td>
+<td style="text-align: right;">-3.5765</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Low volatility</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.02451</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.05541</td>
+<td style="text-align: right;">-4.2466</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Normal volatility</td>
+<td style="text-align: right;">1458</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.018519</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.0032871</td>
+<td style="text-align: right;">-4.004</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">High volatility</td>
+<td style="text-align: right;">603</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.018242</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.059581</td>
+<td style="text-align: right;">-3.7855</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Low volatility</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.014706</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.4629</td>
+<td style="text-align: right;">-4.3378</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Normal volatility</td>
+<td style="text-align: right;">1458</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.017833</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.0053022</td>
+<td style="text-align: right;">-3.9994</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">High volatility</td>
+<td style="text-align: right;">603</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.023217</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.0036017</td>
+<td style="text-align: right;">-2.6761</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Low volatility</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.004902</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.7281</td>
+<td style="text-align: right;">-4.2875</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Normal volatility</td>
+<td style="text-align: right;">1458</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.0061728</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.18518</td>
+<td style="text-align: right;">-4.0322</td>
+</tr>
+</tbody>
+</table>
+<p>The CSV also supplies matching 97.5% VaR/ES FZ0 scores. Exact binomial p-values are descriptive coverage screens: serial dependence, unequal regime lengths and multiple comparisons limit inference. Independence tests are deliberately not applied to concatenated nonconsecutive regime days. No model is reselected on these results.</p>
+<p><img alt="Regime coverage" src="regime_diagnostics.png" /></p>
+<!-- LIBRARY_EXPANSION -->
+
+<h2>Library expansion — two more forecast models, dependence and uncertainty</h2>
+<p>Added 19 November 2026; original historical cutoff retained.</p>
+<p>The library now supplies <strong>Filtered Historical Simulation and GARCH-EVT</strong>, each tested over the same 2,265 strictly out-of-sample days as the original models. A 90% POT threshold is assumed; only about 50 residual tail observations enter each 500-day fit. Any failed/nonfinite fit is retained as unavailable, never silently replaced or counted as a success. Scores on valid rows are conditional summaries if coverage is incomplete. GARCH refit/filter timing matches the original experiment. No champion is selected by hindsight.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: right;">forecast_days</th>
+<th style="text-align: right;">valid_days</th>
+<th style="text-align: right;">unavailable_days</th>
+<th style="text-align: right;">exceptions</th>
+<th style="text-align: right;">kupiec_p</th>
+<th style="text-align: right;">conditional_coverage_p</th>
+<th style="text-align: right;">FZ0</th>
+<th style="text-align: left;">finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">0.062554</td>
+<td style="text-align: right;">0.044123</td>
+<td style="text-align: right;">-4.2167</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">EWMA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">0.00013188</td>
+<td style="text-align: right;">2.1922e-05</td>
+<td style="text-align: right;">-3.912</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">FHS</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.75087</td>
+<td style="text-align: right;">0.067209</td>
+<td style="text-align: right;">-4.2484</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">FHS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.063026</td>
+<td style="text-align: right;">0.00066431</td>
+<td style="text-align: right;">-4.0166</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">GARCH-EVT</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0.85375</td>
+<td style="text-align: right;">0.061047</td>
+<td style="text-align: right;">-4.2552</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">GARCH-EVT</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.27588</td>
+<td style="text-align: right;">0.00072049</td>
+<td style="text-align: right;">-4.0212</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">0.025435</td>
+<td style="text-align: right;">0.010545</td>
+<td style="text-align: right;">-4.2238</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">GJR-t</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.00094509</td>
+<td style="text-align: right;">8.3302e-05</td>
+<td style="text-align: right;">-3.973</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0.13761</td>
+<td style="text-align: right;">0.0057692</td>
+<td style="text-align: right;">-4.0485</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+<tr>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.77767</td>
+<td style="text-align: right;">0.00035537</td>
+<td style="text-align: right;">-3.6941</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+</tbody>
+</table>
+<p>The library's t-copula is also fitted to the last 500 four-asset returns, then used for 50,000 joint scenarios. Student-t marginals and Kendall-based dependence are estimated natively. This is a <strong>cutoff-date snapshot</strong>, not 2,265 OOS copula forecasts. Parameters are in the output table; seed 20251112. Monte Carlo and estimation uncertainty remain material.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: right;">VaR_USD</th>
+<th style="text-align: right;">ES_USD</th>
+<th style="text-align: right;">scenarios</th>
+<th style="text-align: right;">copula_df</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">1.0807e+05</td>
+<td style="text-align: right;">1.6724e+05</td>
+<td style="text-align: right;">50000</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.5276e+05</td>
+<td style="text-align: right;">2.2883e+05</td>
+<td style="text-align: right;">50000</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>Native ES allocation conditions all assets on the same simulated portfolio tail. Contributions can be negative when an asset hedges that tail and must sum to portfolio ES. A separate native bootstrap uses 1,000 replications per iid/block scheme, 10-day blocks and 90% percentile intervals for historical/normal risk on the last 500 returns. These are conditional historical estimation intervals, not guaranteed bounds on future losses.</p>
+<p><img alt="Native ES allocation" src="native_tail_attribution.png" /></p></article></html>

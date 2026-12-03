@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05_frtb_validation</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#183047;font:15px system-ui,sans-serif}header{background:#112c42;color:white;padding:36px 6vw}header small{color:#67d8d0;letter-spacing:2px;font-size:12px}h1{font-size:34px;margin:12px 0}h2{font-size:23px;margin:0 0 14px}p{line-height:1.6}header p{max-width:900px;color:#bfd0df}nav{display:flex;gap:8px;padding:20px 6vw;background:white;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}button,select{border:1px solid #cad8e3;background:white;color:#183047;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button.active{background:#087e8b;color:white;border-color:#087e8b}main{max-width:1350px;margin:28px auto;padding:0 24px}.panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card,.box{background:white;border:1px solid #dfe7ef;border-radius:10px;padding:24px}.card strong{font-size:28px;display:block;margin-top:8px}.card span{color:#647789;font-size:13px}.box{margin:20px 0}label{display:inline-block;margin:8px 16px 8px 0}.note{background:#fff5df;border-left:4px solid #d6a13b;padding:14px 18px;color:#675127;border-radius:4px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0}a{color:#087e8b;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;border-bottom:2px solid #bfd1df;padding:12px 10px;white-space:nowrap;color:#526b80}td{padding:11px 10px;border-bottom:1px solid #e7edf2}tr:hover{background:#f5f9fc}.PASS{color:#137454;font-weight:700}.WARN{color:#ad730f;font-weight:700}.FAIL{color:#bd3c40;font-weight:700}.chart{width:100%;height:auto;min-height:220px}.legend{display:flex;gap:24px;margin:12px 0;color:#536b7c}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px;color:#62778a;padding:24px 0 40px}article{max-width:1100px;margin:40px auto;padding:24px;background:white}article img{max-width:100%}article table{display:block;overflow:auto}code{background:#edf2f6;padding:2px 4px}</style><article><a href="../index.html">← Dashboard</a><h1>FRTB — model validation and challenge</h1>
+<p>Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.</p>
+<h2>Opinion</h2>
+<p><strong>WARN — research testing environment; IMA eligibility and regulatory compliance are not established.</strong> Numerical checks can pass while data-evidence and full-capital requirements remain unresolved. An injected sparse-factor case deliberately fails. It is not a claim that an observed ETF failed eligibility.</p>
+<h2>Findings</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">status</th>
+<th style="text-align: left;">finding</th>
+<th style="text-align: left;">evidence</th>
+<th style="text-align: left;">remediation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V01</td>
+<td style="text-align: left;">PASS</td>
+<td style="text-align: left;">Upstream HS ES matches independent loss-tail calculation</td>
+<td style="text-align: left;">absolute difference 0</td>
+<td style="text-align: left;">Retain kernel reconciliation</td>
+</tr>
+<tr>
+<td style="text-align: left;">V02</td>
+<td style="text-align: left;">PASS</td>
+<td style="text-align: left;">Nested liquidity-horizon aggregation implemented</td>
+<td style="text-align: left;">10-day ES 339,193; LH ES 356,250</td>
+<td style="text-align: left;">Replace ETF mapping with actual risk-factor sensitivity mapping</td>
+</tr>
+<tr>
+<td style="text-align: left;">V03</td>
+<td style="text-align: left;">PASS</td>
+<td style="text-align: left;">Reduced-factor ES coverage screen</td>
+<td style="text-align: left;">current reduced/full 108.834%</td>
+<td style="text-align: left;">Expand reduced factors if below 75%; monitor over time</td>
+</tr>
+<tr>
+<td style="text-align: left;">V04</td>
+<td style="text-align: left;">WARN</td>
+<td style="text-align: left;">PLA uses OOS ETF P&amp;L proxies</td>
+<td style="text-align: left;">proxy zone green, rho 0.8520, KS 0.0640</td>
+<td style="text-align: left;">Obtain independent front-office HPL and risk-engine RTPL</td>
+</tr>
+<tr>
+<td style="text-align: left;">V05</td>
+<td style="text-align: left;">WARN</td>
+<td style="text-align: left;">Real-price eligibility evidence unavailable</td>
+<td style="text-align: left;">Daily closes pass frequency screens; executable/traded status unverified</td>
+<td style="text-align: left;">Obtain transaction/committed quote evidence and factor mapping</td>
+</tr>
+<tr>
+<td style="text-align: left;">V06</td>
+<td style="text-align: left;">FAIL</td>
+<td style="text-align: left;">Injected sparse risk factor fails frequency screen</td>
+<td style="text-align: left;">10 observations in trailing year</td>
+<td style="text-align: left;">Treat as NMRF; source eligible observations or quantify stress charge</td>
+</tr>
+<tr>
+<td style="text-align: left;">V07</td>
+<td style="text-align: left;">PASS</td>
+<td style="text-align: left;">Latest 250-day 99% HS VaR diagnostic</td>
+<td style="text-align: left;">4 exceptions, green</td>
+<td style="text-align: left;">Review exceptions and full-history clustering in Project 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">V08</td>
+<td style="text-align: left;">WARN</td>
+<td style="text-align: left;">Full regulatory IMA capital and approval not established</td>
+<td style="text-align: left;">No NMRF stress capital, default risk charge, desk aggregation or regulator approval</td>
+<td style="text-align: left;">Implement missing capital components and jurisdiction-specific rules</td>
+</tr>
+</tbody>
+</table>
+<h2>Expected Shortfall, liquidity horizons and stress</h2>
+<p>Daily frozen-dollar P&amp;L approximation on the same $10m ETF portfolio; ten-day shocks are sums of ten observed daily simple returns. This retains overlapping shocks and is an additive sensitivity approximation, not exact buy-and-hold full revaluation. ES 97.5% uses the worst empirical tail in the last 250 ten-day shocks. Overlap reduces effective sample size. LHs: SPY/TLT/FXE 10 days, GLD 20 days, <strong>illustrative mapping of ETF proxies</strong>; no formal regulatory risk-factor classification claimed.</p>
+<p>Nested buckets implement ES_LH = sqrt(ES_10(full)^2 + sum_j ES_10(factors with LH&gt;=LH_j)^2 * (LH_j-LH_(j-1))/10). This preserves dependence within each restricted factor set; it replaces the starting monitor's weighted sum of standalone scaled ES. Unused 40/60/120-day terms are zero. Ten-day shocks are observed directly; no extra sqrt(10) is applied.</p>
+<p>Current LH ES $356,250. Reduced SPY/TLT ES $387,723, 108.8% of full. Worst reduced 250-shock window ends 2020-03-23 (starts 2019-03-27); reduced stressed ES $833,338. Full-current × max(1, reduced-stress/reduced-current) = <strong>$765,693</strong>. Floor at one is an explicit prudential study choice. Search uses history through the fixed cutoff, not future data; this is a current-date stress study, not a historical stress forecast. The 75% screen is measured at the current date only, not certified over an entire regulatory assessment period.</p>
+<h2>P&amp;L attribution diagnostics</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">spearman</th>
+<th style="text-align: right;">KS</th>
+<th style="text-align: left;">zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Full-factor identity control</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">green</td>
+</tr>
+<tr>
+<td style="text-align: left;">OOS two-factor proxy</td>
+<td style="text-align: right;">0.85195</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: left;">green</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deliberate omitted-factor failure</td>
+<td style="text-align: right;">0.51977</td>
+<td style="text-align: right;">0.244</td>
+<td style="text-align: left;">red</td>
+</tr>
+</tbody>
+</table>
+<p>Actual bank HPL/RTPL is unavailable. HPL proxy is weighted ETF daily return. RTPL proxy retains only SPY/TLT and uses OLS coefficients fitted on the preceding 252 days, with train_end saved for audit. These are scenarios for detecting omitted factors; they do not establish desk eligibility. Zone functions reuse the upstream implementation (Spearman green &gt;=0.8/amber &gt;=0.7; KS green &lt;0.09/amber &lt;0.12), with equality boundaries preserved and tested.</p>
+<h2>Risk-factor eligibility</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">factor</th>
+<th style="text-align: right;">observations</th>
+<th style="text-align: right;">min_observations_90d</th>
+<th style="text-align: left;">frequency_pass</th>
+<th style="text-align: left;">price_eligibility</th>
+<th style="text-align: left;">finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SPY</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: left;">UNVERIFIED</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+<tr>
+<td style="text-align: left;">TLT</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: left;">UNVERIFIED</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+<tr>
+<td style="text-align: left;">GLD</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: left;">UNVERIFIED</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+<tr>
+<td style="text-align: left;">FXE</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: left;">True</td>
+<td style="text-align: left;">UNVERIFIED</td>
+<td style="text-align: left;">WARN</td>
+</tr>
+<tr>
+<td style="text-align: left;">Controlled sparse factor (injected)</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;">TEST INPUT</td>
+<td style="text-align: left;">FAIL</td>
+</tr>
+</tbody>
+</table>
+<p>Frequency screen implements &gt;=100 observations in the preceding 12 months OR &gt;=24 with at least four in every 90-calendar-day period. Counts use at most one observation per date. Real-price evidence is a separate mandatory gate: Yahoo closes do not by themselves demonstrate eligible transactions or committed quotes. Every observed factor therefore remains WARN even when frequent. The injected sparse case checks the failure path.</p>
+<h2>Scope and remediation</h2>
+<p>The original monitor's simplified stress blend and liquidity aggregation are challenged rather than carried over as regulatory formulas. Upstream HS ES and PLA zone helpers are reused; database and narrative automation are not required. No full IMA capital is reported: NMRF stress charge, DRC, supervisory multipliers, desk correlations, actual HPL/RTPL and eligible-price evidence are missing. The broad scope is deliberately a <strong>simplified independent validation project</strong>, matching the requested testing environment. Reference: <a href="https://www.bis.org/bcbs/publ/d457.htm">BCBS 2019 market-risk standard</a>, <a href="https://www.bis.org/basel_framework/chapter/MAR/33.htm">consolidated market risk framework</a>. Revalidate against the applicable rule version and jurisdiction before extending beyond research.</p>
+<p><img alt="PLA diagnostics" src="pla.png" /></p>
+<!-- EXTENSION -->
+
+<h2>Extension — how much pricing error changes the PLA zone</h2>
+<p>Starting from the final 250 out-of-sample HPL/RTPL proxy pairs, add a fixed independent Gaussian pricing-error vector to RTPL. Its sample mean is zero and sample standard deviation equals HPL standard deviation at scale 1. The grid spans scale 0 to 2 in 0.1 steps, seed 20251112. The first sampled red zone occurs at scale <strong>0.5</strong>. This is the first grid crossing, not an exact or universal threshold; zone changes need not be monotonic for another noise realisation.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">error_scale</th>
+<th style="text-align: right;">spearman</th>
+<th style="text-align: right;">KS</th>
+<th style="text-align: left;">zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.85195</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: left;">green</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.84098</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: left;">green</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.81278</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: left;">green</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.77693</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: left;">amber</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.73676</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: left;">amber</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.69482</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.65544</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.62007</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.58187</td>
+<td style="text-align: right;">0.096</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.54898</td>
+<td style="text-align: right;">0.112</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.52088</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">0.4949</td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.47283</td>
+<td style="text-align: right;">0.148</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">0.45191</td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">0.43217</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.41539</td>
+<td style="text-align: right;">0.172</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.40014</td>
+<td style="text-align: right;">0.184</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">0.38564</td>
+<td style="text-align: right;">0.204</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.37014</td>
+<td style="text-align: right;">0.216</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">0.35784</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: left;">red</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.34664</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: left;">red</td>
+</tr>
+</tbody>
+</table>
+<p>Scale zero reproduces the existing proxy diagnosis. These are deliberately injected errors on real-data-derived P&amp;L proxies; no observed desk failure or regulatory eligibility is established. The shock vector is supplied for audit. Noise is not fitted to actual pricing errors, and one realisation does not quantify threshold uncertainty.</p>
+<p><img alt="PLA deterioration" src="pla_deterioration.png" /></p>
+<!-- LIBRARY_EXPANSION -->
+
+<h2>Library expansion — native risk allocation and parameter grid</h2>
+<p>Added 19 November 2026; original historical cutoff retained.</p>
+<p>The monitor's <strong>marginal/component VaR</strong> and <strong>parameter_grid</strong> functions now run on our actual four-ETF returns with explicitly supplied study weights, rather than its default six-ETF book. Component VaR estimates use unnormalised weight bumps, preserving the derivative interpretation. This is 97.5% <strong>one-day VaR attribution</strong>, distinct from the ten-day ES capital study above.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">bump</th>
+<th style="text-align: right;">portfolio_VaR_USD</th>
+<th style="text-align: right;">sum_components_USD</th>
+<th style="text-align: right;">allocation_gap_USD</th>
+<th style="text-align: right;">relative_gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">-6.0889e-09</td>
+<td style="text-align: right;">-5.4787e-14</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">-1.3272e-07</td>
+<td style="text-align: right;">-1.1942e-12</td>
+</tr>
+<tr>
+<td style="text-align: right;">1e-05</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">-4.4497e-07</td>
+<td style="text-align: right;">-4.0038e-12</td>
+</tr>
+<tr>
+<td style="text-align: right;">1e-06</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">1.1114e+05</td>
+<td style="text-align: right;">-5.6491e-06</td>
+<td style="text-align: right;">-5.083e-11</td>
+</tr>
+</tbody>
+</table>
+<p>Four bump sizes check numerical stability. A finite-difference allocation can fail to sum exactly when a bump changes the historical quantile's scenario ordering. The actual signed allocation gap is therefore reported, not hidden by normalising percentages; exact addition is not assumed merely because the upstream docstring invokes Euler's theorem. Negative contributions can represent hedges. The 126/252/504-day, 95/97.5/99% parameter grid is independently reconciled by sorting portfolio losses; all nine cases are supplied.</p>
+<p><img alt="Native VaR allocation" src="native_component_var.png" /></p>
+<p>No actual bank HPL/RTPL, eligible real-price evidence or missing capital component is supplied by these sensitivity routines; the original overall WARN opinion remains.</p></article></html>

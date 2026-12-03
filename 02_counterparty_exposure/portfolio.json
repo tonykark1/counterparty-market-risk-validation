@@ -1,0 +1,82 @@
+[
+  {
+    "id": "IRS-001",
+    "notional": 250000000.0,
+    "start": 0.0,
+    "end": 10.0,
+    "direction": 1,
+    "currency": "USD",
+    "mtm": 0.0,
+    "fixed_rate": 0.041800000000000004
+  },
+  {
+    "id": "IRS-002",
+    "notional": 150000000.0,
+    "start": 0.0,
+    "end": 10.0,
+    "direction": -1,
+    "currency": "USD",
+    "mtm": 3691529.574395902,
+    "fixed_rate": 0.044800000000000006
+  },
+  {
+    "id": "IRS-003",
+    "notional": 140000000.0,
+    "start": 0.0,
+    "end": 5.0,
+    "direction": -1,
+    "currency": "USD",
+    "mtm": -0.0,
+    "fixed_rate": 0.037300000000000014
+  },
+  {
+    "id": "IRS-004",
+    "notional": 175000000.0,
+    "start": 0.0,
+    "end": 2.0,
+    "direction": 1,
+    "currency": "USD",
+    "mtm": 0.0,
+    "fixed_rate": 0.0347
+  },
+  {
+    "id": "IRS-005",
+    "notional": 80000000.0,
+    "start": 0.0,
+    "end": 15.0,
+    "direction": -1,
+    "currency": "USD",
+    "mtm": -0.0,
+    "fixed_rate": 0.045952136960640676
+  },
+  {
+    "id": "IRS-006",
+    "notional": 120000000.0,
+    "start": 0.0,
+    "end": 7.0,
+    "direction": 1,
+    "currency": "USD",
+    "mtm": -3991887.713246393,
+    "fixed_rate": 0.04528804775718933
+  },
+  {
+    "id": "IRS-007",
+    "notional": 90000000.0,
+    "start": 1.0,
+    "end": 6.0,
+    "direction": 1,
+    "currency": "USD",
+    "mtm": 0.0,
+    "fixed_rate": 0.0393602037753637
+  },
+  {
+    "id": "IRS-008",
+    "notional": 80000000.0,
+    "start": 0.0,
+    "end": 3.0,
+    "direction": -1,
+    "currency": "USD",
+    "mtm": -0.0,
+    "fixed_rate": 0.035499999999999976
+  }
+]

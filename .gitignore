@@ -1,0 +1,15 @@
+vendor/
+data/raw/SPY.json
+data/raw/TLT.json
+data/raw/GLD.json
+data/raw/FXE.json
+data/raw/DAAA.csv
+data/raw/DBAA.csv
+data/adjusted_prices.csv
+data/returns.csv
+02_counterparty_exposure/exposure_paths.npz
+*.inspect.ndjson
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
