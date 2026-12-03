@@ -1,0 +1,273 @@
+{
+  "verified_date": "2026-11-19",
+  "python": "3.12.10",
+  "test_suites": [
+    {
+      "suite": "Current integration, extensions and broader library usage",
+      "passed": 39,
+      "command": "python -m pytest -q tests/test_integration.py tests/test_extensions.py tests/test_library_expansion.py --disable-warnings"
+    },
+    {
+      "suite": "Upstream market-risk-engine",
+      "passed": 34,
+      "command": "python -m pytest -q tests --disable-warnings",
+      "verification_scope": "Prior run retained; upstream code unchanged, not rerun for this extension"
+    },
+    {
+      "suite": "Upstream counterparty-exposure-engine",
+      "passed": 258,
+      "command": "python -m pytest -q tests --disable-warnings --basetemp <workspace-temp> --tb=short",
+      "verification_scope": "Prior run retained; upstream code unchanged, not rerun for this extension"
+    },
+    {
+      "suite": "Upstream baselkit SA-CCR",
+      "passed": 40,
+      "command": "python -m pytest -q -o addopts='' -o pythonpath=src tests/test_ccr/test_sa_ccr.py --disable-warnings",
+      "verification_scope": "Prior run retained; upstream code unchanged, not rerun for this extension"
+    },
+    {
+      "suite": "Upstream xva-calculator",
+      "passed": 75,
+      "command": "python -m pytest -q -o addopts='' tests --disable-warnings",
+      "verification_scope": "Prior run retained; upstream code unchanged, not rerun for this extension"
+    },
+    {
+      "suite": "Upstream frtb-ima-risk-monitor",
+      "passed": 33,
+      "command": "python -m pytest -q -o addopts='' tests --disable-warnings",
+      "verification_scope": "Prior run retained; upstream code unchanged, not rerun for this extension"
+    }
+  ],
+  "total_tests_passed": 479,
+  "browser": {
+    "errors": [],
+    "checks": [
+      {
+        "panel": 0,
+        "visible": true
+      },
+      {
+        "panel": 1,
+        "visible": true
+      },
+      {
+        "panel": 2,
+        "visible": true
+      },
+      {
+        "panel": 3,
+        "visible": true
+      },
+      {
+        "panel": 4,
+        "visible": true
+      },
+      {
+        "exposure_chart": true
+      },
+      {
+        "sensitivity_updates": true
+      },
+      {
+        "saccr_rows": 21,
+        "findings_rows": 8
+      },
+      {
+        "extension_sections": 5
+      },
+      {
+        "native_library_sections": 5
+      },
+      {
+        "FHS_chart": true
+      },
+      {
+        "model_options": 5
+      }
+    ]
+  },
+  "workbook": {
+    "formula_cases": 21,
+    "all_cached_statuses": "PASS",
+    "max_abs_difference_usd": 4.6737841330468655e-07,
+    "visual_review": "Prior visual review retained; unchanged XLSX formulas/cached values rechecked by current integration tests"
+  },
+  "local_html_links": "All exist",
+  "notes": [
+    "The initial counterparty test attempt had 13 sandbox temp-directory setup errors. The full suite passed using an explicit workspace basetemp.",
+    "Baselkit tests needed its src path and disabled coverage-only pytest addopts; no library code was modified.",
+    "Initial headless Edge launch failed inside sandbox; the same local-only browser check passed outside sandbox.",
+    "Upstream FRTB suite emitted one warning. All tests passed.",
+    "Financial/model FAIL and WARN findings are intentionally retained in the reports. Passing software tests does not establish market calibration or regulatory approval.",
+    "Current first-year EEPE integrates exactly to the horizon; inherited upstream boundary-weight values are retained for audit."
+  ],
+  "extensions": {
+    "market_regimes": {
+      "rows": 18,
+      "regimes": 3
+    },
+    "rate_model_sensitivity": {
+      "scenarios": 5,
+      "paths_per_scenario": 5000
+    },
+    "saccr_mpor": {
+      "reconciliations": 30,
+      "max_difference": 4.59462171420455e-07
+    },
+    "funding_break_even": {
+      "scenarios": 2,
+      "roots_bp": [
+        51.46731271131343,
+        19.162097892625546
+      ]
+    },
+    "pla_deterioration": {
+      "grid_points": 21,
+      "first_red_error_scale": 0.5
+    }
+  },
+  "current_tests_passed": 39,
+  "retained_upstream_tests_passed": 440,
+  "library_expansion": {
+    "added_date": "2026-11-19",
+    "cutoff": "2025-12-31",
+    "summary": {
+      "market": {
+        "new_models": 2,
+        "days_per_model": 2265,
+        "additional_forecasts": 9060,
+        "copula_scenarios": 50000,
+        "bootstrap_replications_per_scheme": 1000,
+        "unavailable": 0
+      },
+      "credit_curves": {
+        "bootstrapped_curves": 4,
+        "repriced_quotes": 20,
+        "max_quote_error_bp": 3.5648567431323386e-12
+      },
+      "cross_engine_exposure": {
+        "reconciliations": 6,
+        "max_difference": 1.862645149230957e-09,
+        "horizon_boundary_differences": [
+          -87016.14309440448,
+          -13755.738357282942
+        ]
+      },
+      "margin_capital": {
+        "new_calculators": 3,
+        "reconciliations": 9,
+        "max_difference": 0.0
+      },
+      "frtb_attribution": {
+        "allocation_bumps": 4,
+        "parameter_cases": 9,
+        "max_grid_difference": 4.5102810375396984e-17,
+        "largest_allocation_gap_USD": 5.649144346753232e-06
+      }
+    },
+    "calls": [
+      {
+        "repository": "market-risk-engine",
+        "function": "var_models.fhs",
+        "output": "01_market_risk/additional_model_forecasts.csv",
+        "scope": "2265 daily out-of-sample forecasts per new model, two confidence levels"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "var_models.fit_gpd",
+        "output": "01_market_risk/additional_model_forecasts.csv",
+        "scope": "2265 daily out-of-sample forecasts per new model, two confidence levels"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "var_models.garch_evt_from_fit",
+        "output": "01_market_risk/additional_model_forecasts.csv",
+        "scope": "2265 daily out-of-sample forecasts per new model, two confidence levels"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "copula.fit_t_copula",
+        "output": "01_market_risk/t_copula_snapshot.csv",
+        "scope": "Current-cutoff estimation; not an out-of-sample copula backtest"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "copula.simulate",
+        "output": "01_market_risk/t_copula_snapshot.csv",
+        "scope": "Current-cutoff estimation; not an out-of-sample copula backtest"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "attribution.component_es",
+        "output": "01_market_risk/t_copula_es_attribution.csv",
+        "scope": "Current-cutoff estimation; not an out-of-sample copula backtest"
+      },
+      {
+        "repository": "market-risk-engine",
+        "function": "estimation.bootstrap_ci",
+        "output": "01_market_risk/bootstrap_intervals.csv",
+        "scope": "Current-cutoff estimation; not an out-of-sample copula backtest"
+      },
+      {
+        "repository": "counterparty-exposure-engine",
+        "function": "cva.bootstrap_hazard_curve",
+        "output": "02_counterparty_exposure/native_credit_cva.csv",
+        "scope": "Assumed CDS curve exercises; independently checked repricing and midpoint CVA"
+      },
+      {
+        "repository": "counterparty-exposure-engine",
+        "function": "cva.compute_cva",
+        "output": "02_counterparty_exposure/native_credit_cva.csv",
+        "scope": "Assumed CDS curve exercises; independently checked repricing and midpoint CVA"
+      },
+      {
+        "repository": "baselkit",
+        "function": "ccr.exposure.expected_exposure",
+        "output": "03_saccr/cross_engine_exposure_checks.csv",
+        "scope": "Same 20,000-path swaps through a second exposure library; explicit horizon weights"
+      },
+      {
+        "repository": "baselkit",
+        "function": "ccr.exposure.potential_future_exposure",
+        "output": "03_saccr/cross_engine_exposure_checks.csv",
+        "scope": "Same 20,000-path swaps through a second exposure library; explicit horizon weights"
+      },
+      {
+        "repository": "baselkit",
+        "function": "ccr.exposure.summarise_exposure",
+        "output": "03_saccr/cross_engine_exposure_checks.csv",
+        "scope": "Same 20,000-path swaps through a second exposure library; explicit horizon weights"
+      },
+      {
+        "repository": "xva-calculator",
+        "function": "collateral.im.InitialMargin.calculate",
+        "output": "04_xva/native_mva_kva.csv",
+        "scope": "Explicit simple-IM and assumed-capital-runoff cost illustrations; not SIMM or regulatory capital forecasts"
+      },
+      {
+        "repository": "xva-calculator",
+        "function": "xva.mva.MVACalculator.calculate",
+        "output": "04_xva/native_mva_kva.csv",
+        "scope": "Explicit simple-IM and assumed-capital-runoff cost illustrations; not SIMM or regulatory capital forecasts"
+      },
+      {
+        "repository": "xva-calculator",
+        "function": "xva.kva.KVACalculator.calculate",
+        "output": "04_xva/native_mva_kva.csv",
+        "scope": "Explicit simple-IM and assumed-capital-runoff cost illustrations; not SIMM or regulatory capital forecasts"
+      },
+      {
+        "repository": "frtb-ima-risk-monitor",
+        "function": "pipeline.sensitivity.marginal_component_var",
+        "output": "05_frtb_validation/native_component_var.csv",
+        "scope": "One-day HS sensitivity diagnostics; not extra FRTB capital components"
+      },
+      {
+        "repository": "frtb-ima-risk-monitor",
+        "function": "pipeline.sensitivity.parameter_grid",
+        "output": "05_frtb_validation/native_parameter_grid.csv",
+        "scope": "One-day HS sensitivity diagnostics; not extra FRTB capital components"
+      }
+    ]
+  }
+}

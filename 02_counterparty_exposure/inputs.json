@@ -1,0 +1,18 @@
+{
+  "curve_date": "2025-12-31",
+  "credit_date": "2025-12-31",
+  "sigma": 0.008927502030631305,
+  "mean_reversion": 0.1,
+  "credit_spread_proxy": 0.011100000000000004,
+  "own_spread_proxy": 0.0055999999999999965,
+  "rate_observations": 749,
+  "rate_window_start": "2023-01-03",
+  "source_yields": {
+    "Baa": 5.9,
+    "Aaa": 5.35,
+    "Treasury20": 4.79
+  },
+  "recovery": 0.4,
+  "credit_proxy": "Moody seasoned Baa/Aaa yields minus 20y Treasury, floored at 1bp; not CDS",
+  "volatility_proxy": "annualised daily 1y Treasury yield changes, 2023-2025; not implied volatility"
+}

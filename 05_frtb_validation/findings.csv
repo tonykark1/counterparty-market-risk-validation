@@ -1,0 +1,9 @@
+id,status,finding,evidence,remediation
+V01,PASS,Upstream HS ES matches independent loss-tail calculation,absolute difference 0,Retain kernel reconciliation
+V02,PASS,Nested liquidity-horizon aggregation implemented,"10-day ES 339,193; LH ES 356,250",Replace ETF mapping with actual risk-factor sensitivity mapping
+V03,PASS,Reduced-factor ES coverage screen,current reduced/full 108.834%,Expand reduced factors if below 75%; monitor over time
+V04,WARN,PLA uses OOS ETF P&L proxies,"proxy zone green, rho 0.8520, KS 0.0640",Obtain independent front-office HPL and risk-engine RTPL
+V05,WARN,Real-price eligibility evidence unavailable,Daily closes pass frequency screens; executable/traded status unverified,Obtain transaction/committed quote evidence and factor mapping
+V06,FAIL,Injected sparse risk factor fails frequency screen,10 observations in trailing year,Treat as NMRF; source eligible observations or quantify stress charge
+V07,PASS,Latest 250-day 99% HS VaR diagnostic,"4 exceptions, green",Review exceptions and full-history clustering in Project 1
+V08,WARN,Full regulatory IMA capital and approval not established,"No NMRF stress capital, default risk charge, desk aggregation or regulator approval",Implement missing capital components and jurisdiction-specific rules

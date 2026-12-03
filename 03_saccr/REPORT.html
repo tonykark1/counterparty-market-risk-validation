@@ -1,0 +1,540 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03_saccr</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#183047;font:15px system-ui,sans-serif}header{background:#112c42;color:white;padding:36px 6vw}header small{color:#67d8d0;letter-spacing:2px;font-size:12px}h1{font-size:34px;margin:12px 0}h2{font-size:23px;margin:0 0 14px}p{line-height:1.6}header p{max-width:900px;color:#bfd0df}nav{display:flex;gap:8px;padding:20px 6vw;background:white;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}button,select{border:1px solid #cad8e3;background:white;color:#183047;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button.active{background:#087e8b;color:white;border-color:#087e8b}main{max-width:1350px;margin:28px auto;padding:0 24px}.panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card,.box{background:white;border:1px solid #dfe7ef;border-radius:10px;padding:24px}.card strong{font-size:28px;display:block;margin-top:8px}.card span{color:#647789;font-size:13px}.box{margin:20px 0}label{display:inline-block;margin:8px 16px 8px 0}.note{background:#fff5df;border-left:4px solid #d6a13b;padding:14px 18px;color:#675127;border-radius:4px}.links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0}a{color:#087e8b;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;border-bottom:2px solid #bfd1df;padding:12px 10px;white-space:nowrap;color:#526b80}td{padding:11px 10px;border-bottom:1px solid #e7edf2}tr:hover{background:#f5f9fc}.PASS{color:#137454;font-weight:700}.WARN{color:#ad730f;font-weight:700}.FAIL{color:#bd3c40;font-weight:700}.chart{width:100%;height:auto;min-height:220px}.legend{display:flex;gap:24px;margin:12px 0;color:#536b7c}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px;color:#62778a;padding:24px 0 40px}article{max-width:1100px;margin:40px auto;padding:24px;background:white}article img{max-width:100%}article table{display:block;overflow:auto}code{background:#edf2f6;padding:2px 4px}</style><article><a href="../index.html">← Dashboard</a><h1>Regulatory risk — independent SA-CCR reconciliation</h1>
+<p>Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.</p>
+<h2>Results</h2>
+<p>21/21 portfolios reconcile to baselkit within $0.00001. Twenty deliberately controlled IR/FX portfolios plus the exact eight-swap book from Project 2. These are test portfolios, not observed client positions. EUR notionals are translated using the observed FRED EURUSD spot 1.173600. All nonzero controlled-case marks and CSA terms are test assumptions.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">case</th>
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">ead</th>
+<th style="text-align: right;">baselkit_ead</th>
+<th style="text-align: right;">absolute_difference</th>
+<th style="text-align: left;">status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C01</td>
+<td style="text-align: left;">single_IR_unmargined</td>
+<td style="text-align: right;">3.0968e+06</td>
+<td style="text-align: right;">3.0968e+06</td>
+<td style="text-align: right;">3.3155e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C02</td>
+<td style="text-align: left;">single_IR_margined</td>
+<td style="text-align: right;">4.3711e+05</td>
+<td style="text-align: right;">4.3711e+05</td>
+<td style="text-align: right;">1.6764e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C03</td>
+<td style="text-align: left;">exact_IR_hedge_unmargined</td>
+<td style="text-align: right;">7e+05</td>
+<td style="text-align: right;">7e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04</td>
+<td style="text-align: left;">exact_IR_hedge_margined</td>
+<td style="text-align: right;">2.8e+05</td>
+<td style="text-align: right;">2.8e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C05</td>
+<td style="text-align: left;">cross_bucket_unmargined</td>
+<td style="text-align: right;">4.0584e+06</td>
+<td style="text-align: right;">4.0584e+06</td>
+<td style="text-align: right;">2.2957e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06</td>
+<td style="text-align: left;">cross_bucket_margined</td>
+<td style="text-align: right;">1.0804e+06</td>
+<td style="text-align: right;">1.0804e+06</td>
+<td style="text-align: right;">3.9651e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C07</td>
+<td style="text-align: left;">currency_separation_unmargined</td>
+<td style="text-align: right;">6.1936e+06</td>
+<td style="text-align: right;">6.1936e+06</td>
+<td style="text-align: right;">3.3714e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C08</td>
+<td style="text-align: left;">currency_separation_margined</td>
+<td style="text-align: right;">1.8701e+06</td>
+<td style="text-align: right;">1.8701e+06</td>
+<td style="text-align: right;">7.241e-08</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C09</td>
+<td style="text-align: left;">single_FX_unmargined</td>
+<td style="text-align: right;">1.3572e+06</td>
+<td style="text-align: right;">1.3572e+06</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C10</td>
+<td style="text-align: left;">single_FX_margined</td>
+<td style="text-align: right;">2.2055e+05</td>
+<td style="text-align: right;">2.2055e+05</td>
+<td style="text-align: right;">4.4299e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C11</td>
+<td style="text-align: left;">FX_offset_unmargined</td>
+<td style="text-align: right;">1.1817e+05</td>
+<td style="text-align: right;">1.1817e+05</td>
+<td style="text-align: right;">4.1249e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C12</td>
+<td style="text-align: left;">FX_offset_margined</td>
+<td style="text-align: right;">2.1517e+05</td>
+<td style="text-align: right;">2.1517e+05</td>
+<td style="text-align: right;">1.2096e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C13</td>
+<td style="text-align: left;">FX_pair_separation_unmargined</td>
+<td style="text-align: right;">9.3722e+05</td>
+<td style="text-align: right;">9.3722e+05</td>
+<td style="text-align: right;">1.1642e-10</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C14</td>
+<td style="text-align: left;">FX_pair_separation_margined</td>
+<td style="text-align: right;">2.0763e+05</td>
+<td style="text-align: right;">2.0763e+05</td>
+<td style="text-align: right;">3.7791e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C15</td>
+<td style="text-align: left;">mixed_IR_FX_unmargined</td>
+<td style="text-align: right;">4.454e+06</td>
+<td style="text-align: right;">4.454e+06</td>
+<td style="text-align: right;">3.3155e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C16</td>
+<td style="text-align: left;">mixed_IR_FX_margined</td>
+<td style="text-align: right;">1.8727e+06</td>
+<td style="text-align: right;">1.8727e+06</td>
+<td style="text-align: right;">1.6578e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C17</td>
+<td style="text-align: left;">forward_IR_unmargined</td>
+<td style="text-align: right;">1.467e+06</td>
+<td style="text-align: right;">1.467e+06</td>
+<td style="text-align: right;">1.8347e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C18</td>
+<td style="text-align: left;">forward_IR_margined</td>
+<td style="text-align: right;">2.8997e+05</td>
+<td style="text-align: right;">2.8997e+05</td>
+<td style="text-align: right;">3.5658e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C19</td>
+<td style="text-align: left;">short_IR_unmargined</td>
+<td style="text-align: right;">5594.4</td>
+<td style="text-align: right;">5594.4</td>
+<td style="text-align: right;">4.6738e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C20</td>
+<td style="text-align: left;">short_IR_margined</td>
+<td style="text-align: right;">2.1042e+05</td>
+<td style="text-align: right;">2.1042e+05</td>
+<td style="text-align: right;">1.11e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">C21</td>
+<td style="text-align: left;">same_MC_swap_book</td>
+<td style="text-align: right;">5.1536e+06</td>
+<td style="text-align: right;">5.1536e+06</td>
+<td style="text-align: right;">3.2596e-07</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>Methodology</h2>
+<p>Linear IR/FX scope, BCBS baseline SA-CCR, alpha 1.4. IR supervisory duration = (exp(-0.05S)-exp(-0.05E))/0.05. Maturity buckets &lt;1y, 1-5y, &gt;5y; correlation 0.7 adjacent and 0.3 outer buckets, 0.5% IR supervisory factor. Currencies form separate hedging sets. FX 4% factor, signed offsets only within the same pair; USD reporting notionals. Aggregate add-on sums across classes. Unmargined maturity factor sqrt(min(max(M,10/250),1)); margined factor 1.5sqrt(MPOR/250). The margin flag and trade-level MPOR are deliberately set together: the upstream API does not enforce that consistency.</p>
+<p>RC=max(V-C,0) unmargined; RC=max(V-C,TH+MTA-NICA,0) margined. Multiplier=min(1,0.05+0.95exp((V-C)/(1.9 AddOn))), with 1 when add-on is zero. EAD=1.4(RC+multiplier*AddOn). Collateral is assumed eligible cash with no haircut. Workbook provides editable inputs, trade-level builds, hedging-set aggregation, multiplier and EAD formulas, and reconciliation to the separately computed baselkit values. Python reference uses a correlation matrix, while the library uses its own bucket implementation.</p>
+<h2>Comparison to simulated exposure</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">measure</th>
+<th style="text-align: right;">usd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Uncollateralised full-life MC EPE</td>
+<td style="text-align: right;">6.9938e+05</td>
+</tr>
+<tr>
+<td style="text-align: left;">SA-CCR EAD for same swap book</td>
+<td style="text-align: right;">5.1536e+06</td>
+</tr>
+</tbody>
+</table>
+<p>These measure different things. MC EPE averages positive exposure over the swaps' remaining life under the chosen stochastic model; SA-CCR EAD applies prescribed supervisory factors, maturity rules, RC and alpha. Neither should be forced to equal the other. This comparison uses the same trades and initial marks; it is not an IMM capital reconciliation.</p>
+<h2>Findings and limitations</h2>
+<p>PASS: exact offsetting positions, cross-bucket hedges, currency separation, FX pairs, short maturities, forward starts, margin MPOR, negative marks, collateral multiplier and independent amount cases are covered. WARN: no options, commodity/equity/credit asset classes, multiple margin agreements, basis/volatility hedging sets, collateral haircuts or legal-netting enforceability assessment. All test maturities meet the 10-business-day minimum; this does not validate the upstream handling of subminimum contract terms. Regulatory reference: <a href="https://www.bis.org/publ/bcbs279.htm">BCBS SA-CCR standard</a>, <a href="https://www.bis.org/basel_framework/chapter/CRE/52.htm">consolidated framework</a>. This is a baseline research implementation, not a jurisdiction-specific capital filing.</p>
+<!-- EXTENSION -->
+
+<h2>Extension — margin-period-of-risk stress</h2>
+<p>The ten margined controlled portfolios are recalculated at <strong>10, 20 and 40 business days</strong> of MPOR, holding marks, collateral, threshold, MTA and NICA fixed. Each uses a common 10-day comparison base, including the case originally configured at 20 days. All 30 results reconcile to baselkit within $0.00001.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">case</th>
+<th style="text-align: right;">mpor_days</th>
+<th style="text-align: right;">ead</th>
+<th style="text-align: right;">ead_change_vs_10d</th>
+<th style="text-align: right;">difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C02</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4.3711e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.6764e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C02</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6.8227e+05</td>
+<td style="text-align: right;">2.4516e+05</td>
+<td style="text-align: right;">3.2189e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C02</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1.1015e+06</td>
+<td style="text-align: right;">6.6441e+05</td>
+<td style="text-align: right;">4.0769e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.8e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.8e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.8e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.0804e+06</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.9651e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.5996e+06</td>
+<td style="text-align: right;">5.192e+05</td>
+<td style="text-align: right;">1.1106e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.3525e+06</td>
+<td style="text-align: right;">1.2721e+06</td>
+<td style="text-align: right;">3.4971e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C08</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.8701e+06</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.241e-08</td>
+</tr>
+<tr>
+<td style="text-align: left;">C08</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.6363e+06</td>
+<td style="text-align: right;">7.6622e+05</td>
+<td style="text-align: right;">3.8696e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C08</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">3.7223e+06</td>
+<td style="text-align: right;">1.8522e+06</td>
+<td style="text-align: right;">2.7474e-08</td>
+</tr>
+<tr>
+<td style="text-align: left;">C10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.2055e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.4299e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.2897e+05</td>
+<td style="text-align: right;">8424.8</td>
+<td style="text-align: right;">4.5946e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C10</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.5243e+05</td>
+<td style="text-align: right;">31884</td>
+<td style="text-align: right;">4.218e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C12</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.1517e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.2096e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.189e+05</td>
+<td style="text-align: right;">3735.7</td>
+<td style="text-align: right;">4.404e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C12</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.2928e+05</td>
+<td style="text-align: right;">14114</td>
+<td style="text-align: right;">3.1502e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C14</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.0763e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.7791e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C14</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3.4558e+05</td>
+<td style="text-align: right;">1.3796e+05</td>
+<td style="text-align: right;">1.0437e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C14</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">5.4913e+05</td>
+<td style="text-align: right;">3.415e+05</td>
+<td style="text-align: right;">4.2992e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C16</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.4062e+06</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.9419e-08</td>
+</tr>
+<tr>
+<td style="text-align: left;">C16</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.8727e+06</td>
+<td style="text-align: right;">4.6649e+05</td>
+<td style="text-align: right;">1.6578e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C16</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.5324e+06</td>
+<td style="text-align: right;">1.1262e+06</td>
+<td style="text-align: right;">1.9884e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C18</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.8997e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.5658e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C18</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3.9929e+05</td>
+<td style="text-align: right;">1.0932e+05</td>
+<td style="text-align: right;">1.5483e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C18</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">6.2432e+05</td>
+<td style="text-align: right;">3.3435e+05</td>
+<td style="text-align: right;">3.8021e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.1042e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.11e-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">C20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.1059e+05</td>
+<td style="text-align: right;">173.8</td>
+<td style="text-align: right;">3.4488e-08</td>
+</tr>
+<tr>
+<td style="text-align: left;">C20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.1084e+05</td>
+<td style="text-align: right;">419.61</td>
+<td style="text-align: right;">2.7189e-07</td>
+</tr>
+</tbody>
+</table>
+<p>Longer closeout periods increase the prescribed maturity factor and can increase PFE/EAD. Replacement cost can dominate, and exact hedges can leave add-ons at zero, so EAD need not scale by the square root of MPOR. These are controlled stresses, not a determination of which MPOR a regulator requires for a specific netting set. The original workbook remains the 21-case base calculator; this additional stress grid is delivered as auditable CSV.</p>
+<!-- LIBRARY_EXPANSION -->
+
+<h2>Library expansion — two exposure engines on identical paths</h2>
+<p>Added 19 November 2026; original historical cutoff retained.</p>
+<p>Baselkit now independently processes the <strong>same 20,000-path exposure matrices</strong> used by the counterparty engine, covering EE, PFE, EPE, effective EPE and alpha times EEPE. It is no longer used only for SA-CCR. EE/PFE profiles and full-life time-weighted EPE reconcile without changing the simulated trades.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: left;">metric</th>
+<th style="text-align: right;">baselkit</th>
+<th style="text-align: right;">reference</th>
+<th style="text-align: right;">difference</th>
+<th style="text-align: left;">finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">EE profile</td>
+<td style="text-align: right;">4.6566e-10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.6566e-10</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">PFE profile</td>
+<td style="text-align: right;">1.8626e-09</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.8626e-09</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: left;">Full-life EPE</td>
+<td style="text-align: right;">6.9938e+05</td>
+<td style="text-align: right;">6.9938e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">EE profile</td>
+<td style="text-align: right;">2.9104e-11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.9104e-11</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">PFE profile</td>
+<td style="text-align: right;">2.3283e-10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.3283e-10</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: left;">Full-life EPE</td>
+<td style="text-align: right;">2.3971e+05</td>
+<td style="text-align: right;">2.3971e+05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">strict_1y_EEPE</th>
+<th style="text-align: right;">alpha_times_strict_EEPE</th>
+<th style="text-align: right;">inherited_boundary_EEPE</th>
+<th style="text-align: right;">boundary_difference</th>
+<th style="text-align: right;">full_life_EPE</th>
+<th style="text-align: right;">peak_PFE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Netted</td>
+<td style="text-align: right;">6.3706e+05</td>
+<td style="text-align: right;">8.9188e+05</td>
+<td style="text-align: right;">7.2407e+05</td>
+<td style="text-align: right;">-87016</td>
+<td style="text-align: right;">6.9938e+05</td>
+<td style="text-align: right;">1.0903e+07</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSA</td>
+<td style="text-align: right;">3.7649e+05</td>
+<td style="text-align: right;">5.2709e+05</td>
+<td style="text-align: right;">3.9025e+05</td>
+<td style="text-align: right;">-13756</td>
+<td style="text-align: right;">2.3971e+05</td>
+<td style="text-align: right;">2.2036e+06</td>
+</tr>
+</tbody>
+</table>
+<p>The first-year EEPE exercise exposes a <strong>boundary-weight issue</strong>: the original exposure engine computes weights on the full time grid before restricting to &lt;=1y, while the strict first-year version ends the integral exactly at the one-year boundary. This changes the first-year average; both values and their difference are preserved. Our Project 2 primary summary now uses the strict horizon average; the upstream source remains unchanged and its inherited result is retained here for comparison. Horizon conventions must be aligned before comparing results. alpha_times_strict_EEPE is an IMM-style arithmetic illustration (alpha1.4), not an approved IMM regulatory EAD; actual IMM capital entails additional conditions and stress calibration. It is not forced to match SA-CCR.</p></article></html>

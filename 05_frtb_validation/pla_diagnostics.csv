@@ -1,0 +1,4 @@
+scenario,spearman,KS,zone
+Full-factor identity control,0.9999999999999998,0.0,green
+OOS two-factor proxy,0.8519518072289155,0.06399999999999995,green
+Deliberate omitted-factor failure,0.5197711323381173,0.244,red

@@ -1,0 +1,4 @@
+check,value,limit,status
+Initial marks vs closed form (bp notional),2.7755575615628914e-13,0.1,PASS
+Martingale mean absolute error (bp),0.05710748832181685,5.0,PASS
+Netting EPE exceeds standalone sum,0.0,0.0,PASS

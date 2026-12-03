@@ -1,0 +1,865 @@
+{
+  "cases": [
+    {
+      "id": "C01",
+      "name": "single_IR_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 2211992.169285951,
+        "fx_addon": 0,
+        "addon": 2211992.169285951,
+        "rc": 0,
+        "multiplier": 1,
+        "pfe": 2211992.169285951,
+        "ead": 3096789.0370003316
+      },
+      "library_ead": 3096789.037
+    },
+    {
+      "id": "C02",
+      "name": "single_IR_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 2000000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 663597.6507857854,
+        "fx_addon": 0,
+        "addon": 663597.6507857854,
+        "rc": 150000.0,
+        "multiplier": 0.24445723703092975,
+        "pfe": 162221.24821130888,
+        "ead": 437109.7474958324
+      },
+      "library_ead": 437109.747496
+    },
+    {
+      "id": "C03",
+      "name": "exact_IR_hedge_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0.0,
+        "fx_addon": 0,
+        "addon": 0.0,
+        "rc": 500000.0,
+        "multiplier": 1,
+        "pfe": 0.0,
+        "ead": 700000.0
+      },
+      "library_ead": 700000.0
+    },
+    {
+      "id": "C04",
+      "name": "exact_IR_hedge_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0.0,
+        "fx_addon": 0,
+        "addon": 0.0,
+        "rc": 200000.0,
+        "multiplier": 1,
+        "pfe": 0.0,
+        "ead": 280000.0
+      },
+      "library_ead": 280000.0
+    },
+    {
+      "id": "C05",
+      "name": "cross_bucket_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 0.5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 3,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 10,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 3138666.326301762,
+        "fx_addon": 0,
+        "addon": 3138666.326301762,
+        "rc": 0,
+        "multiplier": 0.9235960874133714,
+        "pfe": 2898859.9386684075,
+        "ead": 4058403.9141357704
+      },
+      "library_ead": 4058403.914136
+    },
+    {
+      "id": "C06",
+      "name": "cross_bucket_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 0.5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 3,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 10,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 944471.6784228297,
+        "fx_addon": 0,
+        "addon": 944471.6784228297,
+        "rc": 150000.0,
+        "multiplier": 0.6582916208033868,
+        "pfe": 621737.7919918597,
+        "ead": 1080432.9087886035
+      },
+      "library_ead": 1080432.908789
+    },
+    {
+      "id": "C07",
+      "name": "currency_separation_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "EUR",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 4423984.338571902,
+        "fx_addon": 0,
+        "addon": 4423984.338571902,
+        "rc": 0,
+        "multiplier": 1,
+        "pfe": 4423984.338571902,
+        "ead": 6193578.074000663
+      },
+      "library_ead": 6193578.074001
+    },
+    {
+      "id": "C08",
+      "name": "currency_separation_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "EUR",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 1327195.3015715708,
+        "fx_addon": 0,
+        "addon": 1327195.3015715708,
+        "rc": 150000.0,
+        "multiplier": 0.8934437864813617,
+        "pfe": 1185774.395636377,
+        "ead": 1870084.1538909276
+      },
+      "library_ead": 1870084.153891
+    },
+    {
+      "id": "C09",
+      "name": "single_FX_unmargined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 469440.0,
+        "addon": 469440.0,
+        "rc": 500000.0,
+        "multiplier": 1,
+        "pfe": 469440.0,
+        "ead": 1357216.0
+      },
+      "library_ead": 1357216.0
+    },
+    {
+      "id": "C10",
+      "name": "single_FX_margined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 2000000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 140832.00000000003,
+        "addon": 140832.00000000003,
+        "rc": 150000.0,
+        "multiplier": 0.05349271234295901,
+        "pfe": 7533.485664683605,
+        "ead": 220546.879930557
+      },
+      "library_ead": 220546.879931
+    },
+    {
+      "id": "C11",
+      "name": "FX_offset_unmargined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        },
+        {
+          "asset": "FX",
+          "notional": 5868000.0,
+          "start": 0,
+          "end": 1,
+          "direction": -1,
+          "set": "EURUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 234720.0,
+        "addon": 234720.0,
+        "rc": 0,
+        "multiplier": 0.35960748249103036,
+        "pfe": 84407.06829029464,
+        "ead": 118169.8956064125
+      },
+      "library_ead": 118169.895606
+    },
+    {
+      "id": "C12",
+      "name": "FX_offset_margined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        },
+        {
+          "asset": "FX",
+          "notional": 5868000.0,
+          "start": 0,
+          "end": 1,
+          "direction": -1,
+          "set": "EURUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 70416.00000000001,
+        "addon": 70416.00000000001,
+        "rc": 150000.0,
+        "multiplier": 0.05240358102337792,
+        "pfe": 3690.0505613421806,
+        "ead": 215166.07078587904
+      },
+      "library_ead": 215166.070786
+    },
+    {
+      "id": "C13",
+      "name": "FX_pair_separation_unmargined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        },
+        {
+          "asset": "FX",
+          "notional": 10000000.0,
+          "start": 0,
+          "end": 0.25,
+          "direction": -1,
+          "set": "GBPUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 669440.0,
+        "addon": 669440.0,
+        "rc": 0,
+        "multiplier": 1,
+        "pfe": 669440.0,
+        "ead": 937215.9999999999
+      },
+      "library_ead": 937216.0
+    },
+    {
+      "id": "C14",
+      "name": "FX_pair_separation_margined",
+      "trades": [
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 10
+        },
+        {
+          "asset": "FX",
+          "notional": 10000000.0,
+          "start": 0,
+          "end": 0.25,
+          "direction": -1,
+          "set": "GBPUSD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 200000.0,
+      "reference": {
+        "ir_addon": 0,
+        "fx_addon": 260832.00000000006,
+        "addon": 260832.00000000006,
+        "rc": 0,
+        "multiplier": 0.5685889970572795,
+        "pfe": 148306.20528044435,
+        "ead": 207628.6873926221
+      },
+      "library_ead": 207628.687393
+    },
+    {
+      "id": "C15",
+      "name": "mixed_IR_FX_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 20
+        },
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 20
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 2211992.169285951,
+        "fx_addon": 469440.0,
+        "addon": 2681432.169285951,
+        "rc": 500000.0,
+        "multiplier": 1,
+        "pfe": 2681432.169285951,
+        "ead": 4454005.037000331
+      },
+      "library_ead": 4454005.037
+    },
+    {
+      "id": "C16",
+      "name": "mixed_IR_FX_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 20
+        },
+        {
+          "asset": "FX",
+          "notional": 11736000.0,
+          "start": 0,
+          "end": 1,
+          "direction": 1,
+          "set": "EURUSD",
+          "mpor": 20
+        }
+      ],
+      "mtm": 500000.0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 938468.7977001825,
+        "fx_addon": 199166.52441612774,
+        "addon": 1137635.3221163102,
+        "rc": 200000.0,
+        "multiplier": 1,
+        "pfe": 1137635.3221163102,
+        "ead": 1872689.4509628343
+      },
+      "library_ead": 1872689.450963
+    },
+    {
+      "id": "C17",
+      "name": "forward_IR_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 2,
+          "end": 7,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 1000000.0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 1643375.2653026537,
+        "fx_addon": 0,
+        "addon": 1643375.2653026537,
+        "rc": 0,
+        "multiplier": 0.6376104878699225,
+        "pfe": 1047833.3046629883,
+        "ead": 1466966.6265281835
+      },
+      "library_ead": 1466966.626528
+    },
+    {
+      "id": "C18",
+      "name": "forward_IR_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 2,
+          "end": 7,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 5,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -500000.0,
+      "collateral": 2000000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 493012.57959079614,
+        "fx_addon": 0,
+        "addon": 493012.57959079614,
+        "rc": 150000.0,
+        "multiplier": 0.11586359882688713,
+        "pfe": 57122.211738316764,
+        "ead": 289971.0964336434
+      },
+      "library_ead": 289971.096434
+    },
+    {
+      "id": "C19",
+      "name": "short_IR_unmargined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 0.04,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 3996.0026653338423,
+        "fx_addon": 0,
+        "addon": 3996.0026653338423,
+        "rc": 0,
+        "multiplier": 1,
+        "pfe": 3996.0026653338423,
+        "ead": 5594.403731467379
+      },
+      "library_ead": 5594.403731
+    },
+    {
+      "id": "C20",
+      "name": "short_IR_margined",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 100000000.0,
+          "start": 0,
+          "end": 0.04,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": 0,
+      "collateral": 300000.0,
+      "margined": true,
+      "threshold": 100000.0,
+      "mta": 50000.0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 5994.003998000764,
+        "fx_addon": 0,
+        "addon": 5994.003998000764,
+        "rc": 150000.0,
+        "multiplier": 0.05000000000344738,
+        "pfe": 299.7001999207018,
+        "ead": 210419.580279889
+      },
+      "library_ead": 210419.58028
+    },
+    {
+      "id": "C21",
+      "name": "same_MC_swap_book",
+      "trades": [
+        {
+          "asset": "IR",
+          "notional": 250000000.0,
+          "start": 0.0,
+          "end": 10.0,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 150000000.0,
+          "start": 0.0,
+          "end": 10.0,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 140000000.0,
+          "start": 0.0,
+          "end": 5.0,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 175000000.0,
+          "start": 0.0,
+          "end": 2.0,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 80000000.0,
+          "start": 0.0,
+          "end": 15.0,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 120000000.0,
+          "start": 0.0,
+          "end": 7.0,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 90000000.0,
+          "start": 1.0,
+          "end": 6.0,
+          "direction": 1,
+          "set": "USD",
+          "mpor": 10
+        },
+        {
+          "asset": "IR",
+          "notional": 80000000.0,
+          "start": 0.0,
+          "end": 3.0,
+          "direction": -1,
+          "set": "USD",
+          "mpor": 10
+        }
+      ],
+      "mtm": -300358.138850491,
+      "collateral": 0,
+      "margined": false,
+      "threshold": 0,
+      "mta": 0,
+      "nica": 0,
+      "reference": {
+        "ir_addon": 3828266.9283432406,
+        "fx_addon": 0,
+        "addon": 3828266.9283432406,
+        "rc": 0,
+        "multiplier": 0.9615699239281872,
+        "pfe": 3681146.3390638046,
+        "ead": 5153604.874689326
+      },
+      "library_ead": 5153604.874689
+    }
+  ],
+  "eurusd_spot": 1.1736,
+  "source": "https://fred.stlouisfed.org/series/DEXUSEU",
+  "date": "2025-12-31"
+}

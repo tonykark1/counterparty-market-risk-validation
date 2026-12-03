@@ -1,0 +1,2 @@
+# Store every file byte-for-byte so data checksums match on any OS.
+* -text

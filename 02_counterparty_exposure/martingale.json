@@ -1,0 +1,7 @@
+{
+  "mean_abs_error_bp": 0.05710748832181685,
+  "max_abs_error_bp": 0.23947705294631583,
+  "mean_abs_error_price": 3.843429188828483e-05,
+  "std_error_bp": 0.634004166579804,
+  "n_checks": 1036
+}

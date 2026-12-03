@@ -1,0 +1,96 @@
+[
+  {
+    "file": "SPY.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1420070400&period2=1767225600&interval=1d",
+    "retrieved_utc": "2026-11-12T18:23:25.869420+00:00",
+    "sha256": "ec0ae99699fc752ce01163afb79f9087a6a8b40aca5e648b175e6d4aee63511f",
+    "bytes": 302844,
+    "series_check": {
+      "rows": 2766,
+      "first_timestamp": 1420209000,
+      "last_timestamp": 1767191400,
+      "adjclose_sum": 927473.0120849609
+    }
+  },
+  {
+    "file": "TLT.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1420070400&period2=1767225600&interval=1d",
+    "retrieved_utc": "2026-11-12T18:23:25.639475+00:00",
+    "sha256": "c1d54ca4c45d174c2069436ba4dec1e67affad3e8f09d09539f451003dea9352",
+    "bytes": 304587,
+    "series_check": {
+      "rows": 2766,
+      "first_timestamp": 1420209000,
+      "last_timestamp": 1767191400,
+      "adjclose_sum": 272230.1266555786
+    }
+  },
+  {
+    "file": "GLD.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1420070400&period2=1767225600&interval=1d",
+    "retrieved_utc": "2026-11-12T18:23:25.789273+00:00",
+    "sha256": "5fd9836a06b616ea0fa2068ae78e0577d39dbba5e9e2e5369ce9d2bbee23eec3",
+    "bytes": 305795,
+    "series_check": {
+      "rows": 2766,
+      "first_timestamp": 1420209000,
+      "last_timestamp": 1767191400,
+      "adjclose_sum": 458470.3997268677
+    }
+  },
+  {
+    "file": "FXE.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FXE?period1=1420070400&period2=1767225600&interval=1d",
+    "retrieved_utc": "2026-11-12T18:23:25.715128+00:00",
+    "sha256": "f473e5c2eeb8df47be74b11026c6562b1336ed80cc5a33606a600119f2bd25b9",
+    "bytes": 301529,
+    "series_check": {
+      "rows": 2766,
+      "first_timestamp": 1420209000,
+      "last_timestamp": 1767191400,
+      "adjclose_sum": 279485.8879547119
+    }
+  },
+  {
+    "file": "treasury_2023.csv",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv",
+    "retrieved_utc": "2026-11-12T18:23:24.838436+00:00",
+    "sha256": "edb7f3904e11dcaa502cdcc03ad9b1b16c893802d166ce9bc5fa1118251249d4",
+    "bytes": 19098
+  },
+  {
+    "file": "treasury_2024.csv",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+    "retrieved_utc": "2026-11-12T18:23:24.838436+00:00",
+    "sha256": "6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d",
+    "bytes": 19098
+  },
+  {
+    "file": "treasury_2025.csv",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+    "retrieved_utc": "2026-11-12T18:23:24.838436+00:00",
+    "sha256": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+    "bytes": 20155
+  },
+  {
+    "file": "DBAA.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA&cosd=2015-01-01&coed=2025-12-31",
+    "retrieved_utc": "2026-11-12T18:23:24.838436+00:00",
+    "sha256": "a845e14c0e26226e5d00eb63a4d792e34d3f50d104ff445062e98274782f61ee",
+    "bytes": 45450
+  },
+  {
+    "file": "DAAA.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA&cosd=2015-01-01&coed=2025-12-31",
+    "retrieved_utc": "2026-11-12T18:23:24.839436+00:00",
+    "sha256": "d47bd22397f5b9683e321786a4ee8531102d0ff86823a3bf4dc7c2c8ca58b506",
+    "bytes": 45450
+  },
+  {
+    "file": "DEXUSEU.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2015-01-01&coed=2025-12-31",
+    "retrieved_utc": "2026-11-12T18:23:24.839436+00:00",
+    "sha256": "9924e0c611fac79590d21cdfd5d99d379b3f594fa724bce3d408a3aece6238c4",
+    "bytes": 50941
+  }
+]
