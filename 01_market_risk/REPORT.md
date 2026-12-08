@@ -2,7 +2,7 @@
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
-Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are assumed positions in real traded ETFs. Yahoo adjusted closes, complete-case alignment; data quality in ../data/quality.json. Retrospectively downloaded adjusted history is not a point-in-time vendor archive.
+Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are assumed positions in real traded ETFs. Yahoo adjusted closes, complete-case alignment. Data quality in ../data/quality.json. Retrospectively downloaded adjusted history is not a point-in-time vendor archive.
 
 ## Results
 | model   |   confidence |   days |   exceptions |   kupiec_p |   independence_p |   conditional_coverage_p |     FZ0 | finding   |
@@ -14,7 +14,7 @@ Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are 
 | HS      |        0.975 |   2265 |           68 | 0.13761    |       0.004412   |               0.0057692  | -4.0485 | FAIL      |
 | HS      |        0.99  |   2265 |           24 | 0.77767    |       7.0218e-05 |               0.00035537 | -3.6941 | FAIL      |
 
-Each day uses only the preceding 500 returns. GJR-GARCH-t parameters refit every 20 observations; the conditional variance updates daily. Upstream fallback specifications are recorded in every forecast. EWMA lambda 0.94 and weights were fixed for this study. The 99% VaR and 97.5% ES are both supplied; FZ0 uses a matching VaR/ES confidence pair. Lower scores are better. PASS means no rejection by coverage tests at 5%, not proof of correctness. Small tail counts limit test power; multiple comparisons are unadjusted. No model is selected as a champion after seeing these results.
+Each day uses only the preceding 500 returns. GJR-GARCH-t parameters refit every 20 observations. The conditional variance updates daily. Upstream fallback specifications are recorded in every forecast. EWMA lambda 0.94 and weights were fixed for this study. The 99% VaR and 97.5% ES are both supplied. FZ0 uses a matching VaR/ES confidence pair. Lower scores are better. PASS means no rejection by coverage tests at 5%, not proof of correctness. Small tail counts limit test power. Multiple comparisons are unadjusted. No model is selected as a champion after seeing these results.
 
 ## Last scored daily report
 | model   |   confidence |        VaR_USD |     ES_USD |
@@ -26,7 +26,7 @@ Each day uses only the preceding 500 returns. GJR-GARCH-t parameters refit every
 | EWMA    |        0.975 | 89423          | 1.0666e+05 |
 | GJR-t   |        0.975 |     1.0506e+05 | 1.3843e+05 |
 
-The next-business-day file is unscored and uses all data through the cutoff. The generic business-day label excludes weekends only; exchange holidays require a trading calendar. Re-run the script with an updated snapshot to generate daily reports; no unattended task has been scheduled.
+The next-business-day file is unscored and uses all data through the cutoff. The generic business-day label excludes weekends only. Exchange holidays require a trading calendar. Re-run the script with an updated snapshot to generate daily reports. No unattended task has been scheduled.
 
 ## Stress tests
 | scenario                 | first      | last       |     pnl_usd |   days |
@@ -38,7 +38,7 @@ The next-business-day file is unscored and uses all data through the cutoff. The
 Historical stresses compound daily rebalanced portfolio returns. Hypothetical shock is a one-step linear scenario, not a forecast. Window sensitivity covers 250/500/750 observations.
 
 ## Validation and limitations
-Training timestamps are asserted strictly earlier than forecast timestamps; finite estimates and at least 500 out-of-sample days are required. See automated tests for future-data perturbation. Market data are a single-provider snapshot; adjusted prices can be revised. ETF returns include implementation and distribution effects and are proxies for risk factors. No options/full revaluation, transaction costs, liquidity impact or independent vendor reconciliation. ES scoring is comparative; no universal ES-test critical value is claimed. Remediation: obtain point-in-time vendor data and test a locked model on an untouched later period.
+Training timestamps are asserted strictly earlier than forecast timestamps. Finite estimates and at least 500 out-of-sample days are required. See automated tests for future-data perturbation. Market data are a single-provider snapshot. Adjusted prices can be revised. ETF returns include implementation and distribution effects and are proxies for risk factors. No options/full revaluation, transaction costs, liquidity impact or independent vendor reconciliation. ES scoring is comparative. No universal ES-test critical value is claimed. Remediation: obtain point-in-time vendor data and test a locked model on an untouched later period.
 
 ![Backtest](backtest.png)
 
@@ -46,7 +46,7 @@ Training timestamps are asserted strictly earlier than forecast timestamps; fini
 
 ## Extension - where the forecasts fail
 
-A volatility regime is assigned **before each forecast outcome**: preceding 20-day return volatility divided by the expanding median of earlier such volatilities (minimum 252 observations). High >=1.50; low <=0.75; otherwise normal. Boundaries were fixed for this challenge. Future-data perturbation is tested. This is a diagnostic segmentation, not a newly selected trading model.
+A volatility regime is assigned **before each forecast outcome**: preceding 20-day return volatility divided by the expanding median of earlier such volatilities (minimum 252 observations). High >=1.50. Low <=0.75. Otherwise normal. Boundaries were fixed for this challenge. Future-data perturbation is tested. This is a diagnostic segmentation, not a newly selected trading model.
 
 | model   |   confidence | regime            |   days |   exceptions |   exception_rate |   nominal_rate |   exact_binomial_p |     FZ0 |
 |:--------|-------------:|:------------------|-------:|-------------:|-----------------:|---------------:|-------------------:|--------:|
@@ -68,9 +68,9 @@ The CSV also supplies matching 97.5% VaR/ES FZ0 scores. Exact binomial p-values 
 
 ## Library expansion - two more forecast models, dependence and uncertainty
 
-Added 19 November 2026; original historical cutoff retained.
+Added 19 November 2026. Original historical cutoff retained.
 
-The library now supplies **Filtered Historical Simulation and GARCH-EVT**, each tested over the same 2,265 strictly out-of-sample days as the original models. A 90% POT threshold is assumed; only about 50 residual tail observations enter each 500-day fit. Any failed/nonfinite fit is retained as unavailable, never silently replaced or counted as a success. Scores on valid rows are conditional summaries if coverage is incomplete. GARCH refit/filter timing matches the original experiment. No champion is selected by hindsight.
+The library now supplies **Filtered Historical Simulation and GARCH-EVT**, each tested over the same 2,265 strictly out-of-sample days as the original models. A 90% POT threshold is assumed. Only about 50 residual tail observations enter each 500-day fit. Any failed/nonfinite fit is retained as unavailable, never silently replaced or counted as a success. Scores on valid rows are conditional summaries if coverage is incomplete. GARCH refit/filter timing matches the original experiment. No champion is selected by hindsight.
 
 | model     |   confidence |   forecast_days |   valid_days |   unavailable_days |   exceptions |   kupiec_p |   conditional_coverage_p |     FZ0 | finding   |
 |:----------|-------------:|----------------:|-------------:|-------------------:|-------------:|-----------:|-------------------------:|--------:|:----------|
@@ -85,7 +85,7 @@ The library now supplies **Filtered Historical Simulation and GARCH-EVT**, each 
 | HS        |        0.975 |            2265 |         2265 |                  0 |           68 | 0.13761    |               0.0057692  | -4.0485 | FAIL      |
 | HS        |        0.99  |            2265 |         2265 |                  0 |           24 | 0.77767    |               0.00035537 | -3.6941 | FAIL      |
 
-The library's t-copula is also fitted to the last 500 four-asset returns, then used for 50,000 joint scenarios. Student-t marginals and Kendall-based dependence are estimated natively. This is a **cutoff-date snapshot**, not 2,265 OOS copula forecasts. Parameters are in the output table; seed 20251112. Monte Carlo and estimation uncertainty remain material.
+The library's t-copula is also fitted to the last 500 four-asset returns, then used for 50,000 joint scenarios. Student-t marginals and Kendall-based dependence are estimated natively. This is a **cutoff-date snapshot**, not 2,265 OOS copula forecasts. Parameters are in the output table. Seed 20251112. Monte Carlo and estimation uncertainty remain material.
 
 |   confidence |    VaR_USD |     ES_USD |   scenarios |   copula_df |
 |-------------:|-----------:|-----------:|------------:|------------:|

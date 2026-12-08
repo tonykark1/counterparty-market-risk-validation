@@ -30,9 +30,9 @@ Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD 
 | C21    | same_MC_swap_book              |    5.1536e+06 |     5.1536e+06 |            3.2596e-07 | PASS     |
 
 ## Methodology
-Linear IR/FX scope, BCBS baseline SA-CCR, alpha 1.4. IR supervisory duration = (exp(-0.05S)-exp(-0.05E))/0.05. Maturity buckets <1y, 1-5y, >5y; correlation 0.7 adjacent and 0.3 outer buckets, 0.5% IR supervisory factor. Currencies form separate hedging sets. FX 4% factor, signed offsets only within the same pair; USD reporting notionals. Aggregate add-on sums across classes. Unmargined maturity factor sqrt(min(max(M,10/250),1)); margined factor 1.5sqrt(MPOR/250). The margin flag and trade-level MPOR are deliberately set together: the upstream API does not enforce that consistency.
+Linear IR/FX scope, BCBS baseline SA-CCR, alpha 1.4. IR supervisory duration = (exp(-0.05S)-exp(-0.05E))/0.05. Maturity buckets <1y, 1-5y, >5y. Correlation 0.7 adjacent and 0.3 outer buckets, 0.5% IR supervisory factor. Currencies form separate hedging sets. FX 4% factor, signed offsets only within the same pair. USD reporting notionals. Aggregate add-on sums across classes. Unmargined maturity factor sqrt(min(max(M,10/250),1)). Margined factor 1.5sqrt(MPOR/250). The margin flag and trade-level MPOR are deliberately set together: the upstream API does not enforce that consistency.
 
-RC=max(V-C,0) unmargined; RC=max(V-C,TH+MTA-NICA,0) margined. Multiplier=min(1,0.05+0.95exp((V-C)/(1.9 AddOn))), with 1 when add-on is zero. EAD=1.4(RC+multiplier*AddOn). Collateral is assumed eligible cash with no haircut. Workbook provides editable inputs, trade-level builds, hedging-set aggregation, multiplier and EAD formulas, and reconciliation to the separately computed baselkit values. Python reference uses a correlation matrix, while the library uses its own bucket implementation.
+RC=max(V-C,0) unmargined. RC=max(V-C,TH+MTA-NICA,0) margined. Multiplier=min(1,0.05+0.95exp((V-C)/(1.9 AddOn))), with 1 when add-on is zero. EAD=1.4(RC+multiplier*AddOn). Collateral is assumed eligible cash with no haircut. Workbook provides editable inputs, trade-level builds, hedging-set aggregation, multiplier and EAD formulas, and reconciliation to the separately computed baselkit values. Python reference uses a correlation matrix, while the library uses its own bucket implementation.
 
 ## Comparison to simulated exposure
 | measure                           |        usd |
@@ -40,10 +40,10 @@ RC=max(V-C,0) unmargined; RC=max(V-C,TH+MTA-NICA,0) margined. Multiplier=min(1,0
 | Uncollateralised full-life MC EPE | 6.9938e+05 |
 | SA-CCR EAD for same swap book     | 5.1536e+06 |
 
-These measure different things. MC EPE averages positive exposure over the swaps' remaining life under the chosen stochastic model; SA-CCR EAD applies prescribed supervisory factors, maturity rules, RC and alpha. Neither should be forced to equal the other. This comparison uses the same trades and initial marks; it is not an IMM capital reconciliation.
+These measure different things. MC EPE averages positive exposure over the swaps' remaining life under the chosen stochastic model. SA-CCR EAD applies prescribed supervisory factors, maturity rules, RC and alpha. Neither should be forced to equal the other. This comparison uses the same trades and initial marks. It is not an IMM capital reconciliation.
 
 ## Findings and limitations
-PASS: exact offsetting positions, cross-bucket hedges, currency separation, FX pairs, short maturities, forward starts, margin MPOR, negative marks, collateral multiplier and independent amount cases are covered. WARN: no options, commodity/equity/credit asset classes, multiple margin agreements, basis/volatility hedging sets, collateral haircuts or legal-netting enforceability assessment. All test maturities meet the 10-business-day minimum; this does not validate the upstream handling of subminimum contract terms. Regulatory reference: [BCBS SA-CCR standard](https://www.bis.org/publ/bcbs279.htm), [consolidated framework](https://www.bis.org/basel_framework/chapter/CRE/52.htm). This is a baseline research implementation, not a jurisdiction-specific capital filing.
+PASS: exact offsetting positions, cross-bucket hedges, currency separation, FX pairs, short maturities, forward starts, margin MPOR, negative marks, collateral multiplier and independent amount cases are covered. WARN: no options, commodity/equity/credit asset classes, multiple margin agreements, basis/volatility hedging sets, collateral haircuts or legal-netting enforceability assessment. All test maturities meet the 10-business-day minimum. This does not validate the upstream handling of subminimum contract terms. Regulatory reference: [BCBS SA-CCR standard](https://www.bis.org/publ/bcbs279.htm), [consolidated framework](https://www.bis.org/basel_framework/chapter/CRE/52.htm). This is a baseline research implementation, not a jurisdiction-specific capital filing.
 
 <!-- EXTENSION -->
 
@@ -84,13 +84,13 @@ The ten margined controlled portfolios are recalculated at **10, 20 and 40 busin
 | C20    |          20 | 2.1059e+05 |        173.8        |   3.4488e-08 |
 | C20    |          40 | 2.1084e+05 |        419.61       |   2.7189e-07 |
 
-Longer closeout periods increase the prescribed maturity factor and can increase PFE/EAD. Replacement cost can dominate, and exact hedges can leave add-ons at zero, so EAD need not scale by the square root of MPOR. These are controlled stresses, not a determination of which MPOR a regulator requires for a specific netting set. The original workbook remains the 21-case base calculator; this additional stress grid is delivered as auditable CSV.
+Longer closeout periods increase the prescribed maturity factor and can increase PFE/EAD. Replacement cost can dominate, and exact hedges can leave add-ons at zero, so EAD need not scale by the square root of MPOR. These are controlled stresses, not a determination of which MPOR a regulator requires for a specific netting set. The original workbook remains the 21-case base calculator. This additional stress grid is delivered as auditable CSV.
 
 <!-- LIBRARY_EXPANSION -->
 
 ## Library expansion - two exposure engines on identical paths
 
-Added 19 November 2026; original historical cutoff retained.
+Added 19 November 2026. Original historical cutoff retained.
 
 Baselkit now independently processes the **same 20,000-path exposure matrices** used by the counterparty engine, covering EE, PFE, EPE, effective EPE and alpha times EEPE. It is no longer used only for SA-CCR. EE/PFE profiles and full-life time-weighted EPE reconcile without changing the simulated trades.
 
@@ -108,4 +108,4 @@ Baselkit now independently processes the **same 20,000-path exposure matrices** 
 | Netted     |       6.3706e+05 |                8.9188e+05 |                7.2407e+05 |                -87016 |      6.9938e+05 | 1.0903e+07 |
 | CSA        |       3.7649e+05 |                5.2709e+05 |                3.9025e+05 |                -13756 |      2.3971e+05 | 2.2036e+06 |
 
-The first-year EEPE exercise exposes a **boundary-weight issue**: the original exposure engine computes weights on the full time grid before restricting to <=1y, while the strict first-year version ends the integral exactly at the one-year boundary. This changes the first-year average; both values and their difference are preserved. Our Project 2 primary summary now uses the strict horizon average; the upstream source remains unchanged and its inherited result is retained here for comparison. Horizon conventions must be aligned before comparing results. alpha_times_strict_EEPE is an IMM-style arithmetic illustration (alpha1.4), not an approved IMM regulatory EAD; actual IMM capital entails additional conditions and stress calibration. It is not forced to match SA-CCR.
+The first-year EEPE exercise exposes a **boundary-weight issue**: the original exposure engine computes weights on the full time grid before restricting to <=1y, while the strict first-year version ends the integral exactly at the one-year boundary. This changes the first-year average. Both values and their difference are preserved. Our Project 2 primary summary now uses the strict horizon average. The upstream source remains unchanged and its inherited result is retained here for comparison. Horizon conventions must be aligned before comparing results. alpha_times_strict_EEPE is an IMM-style arithmetic illustration (alpha1.4), not an approved IMM regulatory EAD. Actual IMM capital entails additional conditions and stress calibration. It is not forced to match SA-CCR.
