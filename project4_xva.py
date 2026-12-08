@@ -65,8 +65,8 @@ def main():
     ww=pd.DataFrame(ww);ww.to_csv(out/'wrong_way_scenarios.csv',index=False)
     fig,ax=plt.subplots()
     r.set_index('scenario')[['unilateral_CVA','bilateral_CVA','DVA_benefit','FVA_cost']].plot.bar(ax=ax,rot=0)
-    ax.set(title='XVA attribution — costs and DVA benefit shown positive',ylabel='USD');fig.tight_layout();fig.savefig(out/'attribution.png',dpi=150);plt.close(fig)
-    report(out,'Derivatives valuation — CVA, DVA and funding',f'''## Results
+    ax.set(title='XVA attribution - costs and DVA benefit shown positive',ylabel='USD');fig.tight_layout();fig.savefig(out/'attribution.png',dpi=150);plt.close(fig)
+    report(out,'Derivatives valuation - CVA, DVA and funding',f'''## Results
 {table(r)}
 
 20,000 simulated paths from Project 2, same swaps and CSA. Curve and credit-proxy date {meta['curve_date']}. Counterparty spread proxy {s*10000:.1f}bp; own {own*10000:.1f}bp. Constant hazards spread/(1-recovery); recovery 40%. Moody Baa/Aaa yields minus 20y Treasury are observed **bond-spread proxies**, not single-name CDS or risk-neutral default curves. Mean reversion and historical sigma remain modelling assumptions. Funding spread 50bp is assumed.

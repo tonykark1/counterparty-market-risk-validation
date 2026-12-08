@@ -51,7 +51,7 @@ def main():
     chart(out/'backtest.png','GJR-t: strictly out-of-sample 99% VaR',p.date,{'Daily loss':-p.realized_return*NAV,'VaR':p['var']*NAV},'USD')
     assert p.shape[0]>=500 and (pd.to_datetime(f.train_end)<pd.to_datetime(f.date)).all()
     assert np.isfinite(f[['var','es']]).all().all()
-    report(out,'Market risk — daily forecasts and validation',f'''Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are assumed positions in real traded ETFs. Yahoo adjusted closes, complete-case alignment; data quality in ../data/quality.json. Retrospectively downloaded adjusted history is not a point-in-time vendor archive.
+    report(out,'Market risk - daily forecasts and validation',f'''Portfolio: $10m, daily rebalanced SPY 40%, TLT 30%, GLD 20%, FXE 10%. These are assumed positions in real traded ETFs. Yahoo adjusted closes, complete-case alignment; data quality in ../data/quality.json. Retrospectively downloaded adjusted history is not a point-in-time vendor archive.
 
 ## Results
 {table(s)}

@@ -1,4 +1,4 @@
-# Derivatives valuation — CVA, DVA and funding
+# Derivatives valuation - CVA, DVA and funding
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
@@ -45,7 +45,7 @@ PASS: unilateral CVA/DVA and funding reconcile against the upstream formulas. WA
 
 <!-- EXTENSION -->
 
-## Extension — funding break-even analysis
+## Extension - funding break-even analysis
 
 Solve **BCVA net cost + funding spread × discounted positive-exposure annuity = 0** using the same endpoint convention as the validated FVA calculator. Positive BCVA means cost; positive DVA offsets it. The signed root is -BCVA/annuity; a negative root would mean no nonnegative break-even funding spread. Zero annuity makes the root unavailable, rather than zero.
 
@@ -60,7 +60,7 @@ The CSV curve spans assumed funding spreads from 0 to 200bp. This combined-cost 
 
 <!-- LIBRARY_EXPANSION -->
 
-## Library expansion — native initial margin, MVA and KVA calculators
+## Library expansion - native initial margin, MVA and KVA calculators
 
 Added 19 November 2026; original historical cutoff retained.
 

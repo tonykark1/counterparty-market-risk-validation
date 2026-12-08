@@ -1,4 +1,4 @@
-# Counterparty risk — Hull-White exposure
+# Counterparty risk - Hull-White exposure
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
@@ -41,7 +41,7 @@ One factor cannot represent independent curve twists. Historical sigma and assum
 
 <!-- EXTENSION -->
 
-## Extension — challenge mean reversion and rate volatility
+## Extension - challenge mean reversion and rate volatility
 
 Five scenarios use **5,000 antithetic paths each**, all with seed 20251112 and the same curve, trades and CSA. This base is a separate lower-path sensitivity run; the original 20,000-path headline is preserved. Mean reversion is varied from 0.03 to 0.30/year; historical sigma is scaled by 0.75 and 1.25. These are assumed model challenges, not observed market quotes.
 
@@ -59,7 +59,7 @@ EPE uncertainty averages pathwise positive exposure with the same time weights a
 
 <!-- LIBRARY_EXPANSION -->
 
-## Library expansion — native hazard bootstrap and credit term structures
+## Library expansion - native hazard bootstrap and credit term structures
 
 Added 19 November 2026; original historical cutoff retained.
 

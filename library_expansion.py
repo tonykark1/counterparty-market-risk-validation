@@ -14,7 +14,7 @@ def use(repo,function,output,scope):
 
 def append_report(folder,title,body):
     p=ROOT/folder/'REPORT.md';text=p.read_text(encoding='utf8').split(LIB_MARKER)[0]
-    p.write_text(text+LIB_MARKER+f'\n## Library expansion — {title}\n\nAdded 19 November 2026; original historical cutoff retained.\n\n'+body,encoding='utf8')
+    p.write_text(text+LIB_MARKER+f'\n## Library expansion - {title}\n\nAdded 19 November 2026; original historical cutoff retained.\n\n'+body,encoding='utf8')
 
 def tail_forecasts(r,window=500):
     from project1_market import vol

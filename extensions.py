@@ -7,7 +7,7 @@ MARKER='\n<!-- EXTENSION -->\n'
 def supplement(folder,title,body):
     path=ROOT/folder/'REPORT.md'
     base=path.read_text(encoding='utf8').split(MARKER)[0]
-    path.write_text(base+MARKER+f'\n## Extension — {title}\n\n'+body,encoding='utf8')
+    path.write_text(base+MARKER+f'\n## Extension - {title}\n\n'+body,encoding='utf8')
 
 def volatility_regimes(r):
     lagged=r.shift(1).rolling(20,min_periods=20).std()

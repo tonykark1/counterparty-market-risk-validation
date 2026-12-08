@@ -1,4 +1,4 @@
-# Regulatory risk — independent SA-CCR reconciliation
+# Regulatory risk - independent SA-CCR reconciliation
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
@@ -47,7 +47,7 @@ PASS: exact offsetting positions, cross-bucket hedges, currency separation, FX p
 
 <!-- EXTENSION -->
 
-## Extension — margin-period-of-risk stress
+## Extension - margin-period-of-risk stress
 
 The ten margined controlled portfolios are recalculated at **10, 20 and 40 business days** of MPOR, holding marks, collateral, threshold, MTA and NICA fixed. Each uses a common 10-day comparison base, including the case originally configured at 20 days. All 30 results reconcile to baselkit within $0.00001.
 
@@ -88,7 +88,7 @@ Longer closeout periods increase the prescribed maturity factor and can increase
 
 <!-- LIBRARY_EXPANSION -->
 
-## Library expansion — two exposure engines on identical paths
+## Library expansion - two exposure engines on identical paths
 
 Added 19 November 2026; original historical cutoff retained.
 
