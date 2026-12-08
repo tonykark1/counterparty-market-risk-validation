@@ -34,6 +34,6 @@ Sources retain their respective rights. Yahoo and Moody's/FRED data are not redi
 
 ## Source code and standards
 
-The five starting repositories are linked in README and their exact commits recorded in `upstream_manifest.json`. Upstream calculations are reused through Python imports; the original code is preserved. New code is in the project entry points, `common.py`, the dashboard/workbook builders and integration tests.
+The five starting repositories are linked in README and their exact commits recorded in `upstream_manifest.json`. Upstream calculations are reused through Python imports. The original code is preserved. New code is in the project entry points, `common.py`, the dashboard/workbook builders and integration tests.
 
 Regulatory research references: [BCBS 2014 SA-CCR](https://www.bis.org/publ/bcbs279.htm), [2019 market-risk standard](https://www.bis.org/bcbs/publ/d457.htm), [consolidated framework CRE52](https://www.bis.org/basel_framework/chapter/CRE/52.htm), [MAR33](https://www.bis.org/basel_framework/chapter/MAR/33.htm). These references support methodology context. No jurisdiction-specific regulatory effective-date or approval opinion is offered.
