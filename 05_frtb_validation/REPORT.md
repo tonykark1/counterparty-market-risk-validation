@@ -1,9 +1,9 @@
-# FRTB — model validation and challenge
+# FRTB - model validation and challenge
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
 ## Opinion
-**WARN — research testing environment; IMA eligibility and regulatory compliance are not established.** Numerical checks can pass while data-evidence and full-capital requirements remain unresolved. An injected sparse-factor case deliberately fails. It is not a claim that an observed ETF failed eligibility.
+**WARN - research testing environment; IMA eligibility and regulatory compliance are not established.** Numerical checks can pass while data-evidence and full-capital requirements remain unresolved. An injected sparse-factor case deliberately fails. It is not a claim that an observed ETF failed eligibility.
 
 ## Findings
 | id   | status   | finding                                                  | evidence                                                                            | remediation                                                           |
@@ -51,7 +51,7 @@ The original monitor's simplified stress blend and liquidity aggregation are cha
 
 <!-- EXTENSION -->
 
-## Extension — how much pricing error changes the PLA zone
+## Extension - how much pricing error changes the PLA zone
 
 Starting from the final 250 out-of-sample HPL/RTPL proxy pairs, add a fixed independent Gaussian pricing-error vector to RTPL. Its sample mean is zero and sample standard deviation equals HPL standard deviation at scale 1. The grid spans scale 0 to 2 in 0.1 steps, seed 20251112. The first sampled red zone occurs at scale **0.5**. This is the first grid crossing, not an exact or universal threshold; zone changes need not be monotonic for another noise realisation.
 
@@ -85,7 +85,7 @@ Scale zero reproduces the existing proxy diagnosis. These are deliberately injec
 
 <!-- LIBRARY_EXPANSION -->
 
-## Library expansion — native risk allocation and parameter grid
+## Library expansion - native risk allocation and parameter grid
 
 Added 19 November 2026; original historical cutoff retained.
 

@@ -55,7 +55,7 @@ def main():
     mc=pd.read_csv(ROOT/'02_counterparty_exposure'/'summary.csv');epe=float(mc.loc[mc.scenario=='Netted','epe'].iloc[0]);ead=df.iloc[-1].ead
     comparison=pd.DataFrame([dict(measure='Uncollateralised full-life MC EPE',usd=epe),dict(measure='SA-CCR EAD for same swap book',usd=ead)])
     comparison.to_csv(out/'saccr_vs_mc.csv',index=False)
-    report(out,'Regulatory risk — independent SA-CCR reconciliation',f'''## Results
+    report(out,'Regulatory risk - independent SA-CCR reconciliation',f'''## Results
 {int((df.status=='PASS').sum())}/{len(df)} portfolios reconcile to baselkit within $0.00001. Twenty deliberately controlled IR/FX portfolios plus the exact eight-swap book from Project 2. These are test portfolios, not observed client positions. EUR notionals are translated using the observed FRED EURUSD spot {spot:.6f}. All nonzero controlled-case marks and CSA terms are test assumptions.
 
 {table(df[['case','name','ead','baselkit_ead','absolute_difference','status']])}

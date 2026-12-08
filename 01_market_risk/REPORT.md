@@ -1,4 +1,4 @@
-# Market risk — daily forecasts and validation
+# Market risk - daily forecasts and validation
 
 Research portfolio project. Historical cutoff: 31 December 2025. Amounts in USD unless stated.
 
@@ -44,7 +44,7 @@ Training timestamps are asserted strictly earlier than forecast timestamps; fini
 
 <!-- EXTENSION -->
 
-## Extension — where the forecasts fail
+## Extension - where the forecasts fail
 
 A volatility regime is assigned **before each forecast outcome**: preceding 20-day return volatility divided by the expanding median of earlier such volatilities (minimum 252 observations). High >=1.50; low <=0.75; otherwise normal. Boundaries were fixed for this challenge. Future-data perturbation is tested. This is a diagnostic segmentation, not a newly selected trading model.
 
@@ -66,7 +66,7 @@ The CSV also supplies matching 97.5% VaR/ES FZ0 scores. Exact binomial p-values 
 
 <!-- LIBRARY_EXPANSION -->
 
-## Library expansion — two more forecast models, dependence and uncertainty
+## Library expansion - two more forecast models, dependence and uncertainty
 
 Added 19 November 2026; original historical cutoff retained.
 

@@ -79,8 +79,8 @@ def main():
     finds.to_csv(out/'findings.csv',index=False)
     write_json(out/'metrics.json',dict(current_ES10_USD=terms[0]['subset_es']*NAV,LH_ES_USD=full*NAV,reduced_current_ES_USD=red_current*NAV,stress_ES_USD=float(worst.reduced_ES)*NAV,stress_start=str(worst.start.date()),stress_end=str(worst.end.date()),stress_scaling_ratio=ratio,stress_scaled_ES_USD=stress_scaled*NAV,HS_VaR99_exceptions_250=count,PLA_proxy_zone=zone,liquidity_horizons=dict(zip(ASSETS,LH.tolist()))))
     chart(out/'pla.png','P&L attribution proxy: final 250 days',a.date,{'HPL proxy':a.HPL_proxy,'OOS RTPL proxy':a.RTPL_proxy},'Daily P&L, USD')
-    report(out,'FRTB — model validation and challenge',f'''## Opinion
-**WARN — research testing environment; IMA eligibility and regulatory compliance are not established.** Numerical checks can pass while data-evidence and full-capital requirements remain unresolved. An injected sparse-factor case deliberately fails. It is not a claim that an observed ETF failed eligibility.
+    report(out,'FRTB - model validation and challenge',f'''## Opinion
+**WARN - research testing environment; IMA eligibility and regulatory compliance are not established.** Numerical checks can pass while data-evidence and full-capital requirements remain unresolved. An injected sparse-factor case deliberately fails. It is not a claim that an observed ETF failed eligibility.
 
 ## Findings
 {table(finds)}

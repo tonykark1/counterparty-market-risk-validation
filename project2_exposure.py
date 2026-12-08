@@ -84,8 +84,8 @@ def main():
     write_json(out/'portfolio.json',trades)
     checks=[dict(check='Initial marks vs closed form (bp notional)',value=mtm['max_error_bp_notional'],limit=.1,status='PASS' if mtm['max_error_bp_notional']<.1 else 'FAIL'),dict(check='Martingale mean absolute error (bp)',value=mart['mean_abs_error_bp'],limit=5,status='PASS' if mart['mean_abs_error_bp']<5 else 'FAIL'),dict(check='Netting EPE exceeds standalone sum',value=int(b.uncollateralised.epe()>b.uncollateralised_no_netting.epe()),limit=0,status='PASS' if b.uncollateralised.epe()<=b.uncollateralised_no_netting.epe() else 'FAIL')]
     ch=pd.DataFrame(checks);ch.to_csv(out/'validation.csv',index=False)
-    chart(out/'exposure.png','Netting and collateral — exposure profiles',t,{name:p.ee for name,p in profiles.items()},'Expected exposure, USD')
-    report(out,'Counterparty risk — Hull-White exposure',f'''Eight assumed USD swaps, $1.085bn gross notional, inherited from the starting portfolio. The book is illustrative; all Treasury curve observations are real. Curve date {meta['curve_date']}. Upstream curve bootstrap, exact joint state/integral simulation, swap valuation, CSA, netting and diagnostic routines are reused through HistoricalExposureEngine.
+    chart(out/'exposure.png','Netting and collateral - exposure profiles',t,{name:p.ee for name,p in profiles.items()},'Expected exposure, USD')
+    report(out,'Counterparty risk - Hull-White exposure',f'''Eight assumed USD swaps, $1.085bn gross notional, inherited from the starting portfolio. The book is illustrative; all Treasury curve observations are real. Curve date {meta['curve_date']}. Upstream curve bootstrap, exact joint state/integral simulation, swap valuation, CSA, netting and diagnostic routines are reused through HistoricalExposureEngine.
 
 ## Results
 {table(summary)}
