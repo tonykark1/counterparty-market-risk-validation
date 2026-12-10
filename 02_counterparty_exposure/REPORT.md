@@ -7,9 +7,11 @@ Eight assumed USD swaps, $1.085bn gross notional, inherited from the starting po
 ## Results
 | scenario   |        epe |    eepe_1y |   peak_pfe |     max_ee |
 |:-----------|-----------:|-----------:|-----------:|-----------:|
-| Netted     | 6.9938e+05 | 6.3706e+05 | 1.0903e+07 | 2.7744e+06 |
-| CSA        | 2.3971e+05 | 3.7649e+05 | 2.2036e+06 | 6.187e+05  |
-| No netting | 7.9598e+06 | 1.1321e+07 | 4.9238e+07 | 1.7517e+07 |
+| Netted     | 6.9938e+05 | 6.9623e+05 | 1.0903e+07 | 2.7744e+06 |
+| CSA        | 2.3971e+05 | 3.9734e+05 | 2.2036e+06 | 6.187e+05  |
+| No netting | 7.9598e+06 | 1.1767e+07 | 4.9238e+07 | 1.7517e+07 |
+
+**Change, 10 December 2026.** EEPE previously used trapezoid weights. It now uses the Basel weights (`basel_eepe` in project2_exposure.py). Effective EE jumps at the one-year payment date, so the netted EEPE rises from 637,055 to 696,230 (+9.3%), CSA from 376,491 to 397,337 (+5.5%) and no-netting from 11,321,457 to 11,766,899 (+3.9%). The summary was recomputed from the saved profiles with apply_basel_eepe.py. The Baselkit cross-engine table in 03_saccr still reports trapezoid-weighted figures, as a reconciliation of the old rule.
 
 ## Validation
 | check                                      |      value |   limit | status   |
@@ -23,7 +25,7 @@ Independent analytic initial trade marks are reconciled to simulated t=0 marks. 
 ## Methodology and assumptions
 Treasury par yields are bootstrapped to discount factors, not treated as zero rates. Single-curve Treasury discount/projection is a proxy. Actual USD swaps require OIS and appropriate projection/market conventions. Hull-White sigma = 0.008928 rate units/sqrt(year), from 2023-2025 daily 1y Treasury changes. Mean reversion 0.10/year is assumed. This is **historical-proxy calibration**, not a fit to risk-neutral swaption prices. No illustrative swaption grid enters this run. Recovery 40%. Corporate spread proxies used only for attached XVA calculations.
 
-Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life. EEPE is a running-maximum average over year one. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.
+Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life. EEPE is a running-maximum average over year one, with the Basel CRE53.13 weights Δt_k = t_k − t_(k−1) applied to effective EE at t_k (right-endpoint sum). CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.
 
 ## Monte Carlo convergence
 |   n_paths |   horizon |   pfe_mean |   single_run_pfe_sd |   eight_run_mean_se |   relative_error_pct |

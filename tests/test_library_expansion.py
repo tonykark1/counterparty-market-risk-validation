@@ -55,7 +55,9 @@ def test_first_year_horizon_is_explicit():
     np.testing.assert_allclose(d.alpha_times_strict_EEPE,1.4*d.strict_1y_EEPE)
     np.testing.assert_allclose(d.boundary_difference,d.strict_1y_EEPE-d.inherited_boundary_EEPE,atol=1e-8)
     summary=pd.read_csv(ROOT/'02_counterparty_exposure'/'summary.csv').set_index('scenario')
-    for _,row in d.iterrows():assert summary.loc[row.scenario,'eepe_1y']==pytest.approx(row.strict_1y_EEPE)
+    # The cross-engine figures use trapezoid weights. The reported EEPE now uses the Basel
+    # right-endpoint weights, which are at least as large when effective EE is non-decreasing.
+    for _,row in d.iterrows():assert summary.loc[row.scenario,'eepe_1y']>=row.strict_1y_EEPE-1e-6
 
 def test_horizon_average_does_not_borrow_future_interval_weights():
     from project2_exposure import horizon_average
@@ -91,3 +93,28 @@ def test_usage_manifest_points_to_executed_outputs():
 def test_each_report_has_one_library_expansion():
     for p in ROOT.glob('0*/REPORT.md'):
         assert p.read_text(encoding='utf8').count('<!-- LIBRARY_EXPANSION -->')==1
+
+def _basel_eepe():
+    import ast
+    tree=ast.parse((ROOT/'project2_exposure.py').read_text(encoding='utf-8'))
+    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='basel_eepe')
+    scope={'np':np};exec(compile(ast.Module(body=[node],type_ignores=[]),'project2_exposure.py','exec'),scope)
+    return scope['basel_eepe']
+
+def test_basel_eepe_uses_right_endpoint_weights():
+    basel_eepe=_basel_eepe()
+    # Effective EE jumps at the horizon: trapezoid 0.5, left 0.0, Basel right-endpoint 1.0.
+    assert basel_eepe([0,.5,1],[0,0,2],1)==pytest.approx(1.0)
+    # Values after the horizon (5 at t=2) must not enter the average.
+    assert basel_eepe([0,.25,.5,1,2],[0,1,1,1,5],1)==pytest.approx(1.0)
+    # Netting set maturing before one year: divide by maturity, not by one year.
+    assert basel_eepe([0,.25,.5],[0,2,2],1)==pytest.approx(2.0)
+
+def test_reported_eepe_matches_basel_on_saved_profiles():
+    basel_eepe=_basel_eepe()
+    summary=pd.read_csv(ROOT/'02_counterparty_exposure'/'summary.csv').set_index('scenario')
+    for name,f in [('Netted','netted'),('CSA','csa'),('No netting','no_netting')]:
+        d=pd.read_csv(ROOT/'02_counterparty_exposure'/f'{f}_profile.csv')
+        eee=np.maximum.accumulate(d.ee.to_numpy())
+        assert summary.loc[name,'eepe_1y']==pytest.approx(basel_eepe(d.year.to_numpy(),eee,1.0),rel=1e-12)
+    assert summary.loc['Netted','eepe_1y']==pytest.approx(696230.16,abs=0.01)
