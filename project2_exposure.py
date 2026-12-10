@@ -50,6 +50,24 @@ def horizon_average(times,values,horizon):
     x=np.r_[times[mask],end];y=np.r_[values[mask],np.interp(end,times,values)]
     return float(np.trapezoid(y,x)/(end-times[0]))
 
+def basel_eepe(times,effective_ee,horizon=1.0):
+    """One-year effective EPE with the Basel CRE53.13 weights.
+
+    Each effective EE value at t_k is weighted by dt_k = t_k - t_(k-1), the interval
+    ending at t_k (a right-endpoint sum), and the sum is divided by min(horizon, maturity).
+    The trapezoid rule used before 10 December 2026 gave each interval the mean of its
+    two end values. On this book that was 9.3% lower because effective EE jumps at the
+    one-year payment date.
+    """
+    times=np.asarray(times,dtype=float);values=np.asarray(effective_ee,dtype=float)
+    if len(times)==0:return float('nan')
+    end=min(float(horizon),float(times[-1]))
+    if end<=times[0]:return float(values[0])
+    mask=times<=end+1e-12
+    x=times[mask];y=values[mask]
+    if x[-1]<end-1e-12:x=np.r_[x,end];y=np.r_[y,np.interp(end,times,values)]
+    return float(np.sum(np.diff(x)*y[1:])/(end-x[0]))
+
 def main():
     out=directory('02_counterparty_exposure');curve,sigma,s,own,meta=inputs();write_json(out/'inputs.json',meta)
     print('Building 20,000-path Hull-White engine',flush=True)
@@ -58,7 +76,7 @@ def main():
     profiles={'Netted':b.uncollateralised,'CSA':b.collateralised,'No netting':b.uncollateralised_no_netting}
     rows=[]
     for name,p in profiles.items():
-        rows.append(dict(scenario=name,epe=p.epe(),eepe_1y=horizon_average(t,p.effective_ee,1.0),peak_pfe=p.peak_pfe,max_ee=p.max_ee))
+        rows.append(dict(scenario=name,epe=p.epe(),eepe_1y=basel_eepe(t,p.effective_ee,1.0),peak_pfe=p.peak_pfe,max_ee=p.max_ee))
         pd.DataFrame(dict(year=t,ee=p.ee,ene=p.ene,pfe=p.pfe,discounted_ee=p.discounted_ee,discounted_ene=p.discounted_ene,ee_se=p.ee_standard_error,pfe_se=p.pfe_standard_error)).to_csv(out/(name.lower().replace(' ','_')+'_profile.csv'),index=False)
     summary=pd.DataFrame(rows);summary.to_csv(out/'summary.csv',index=False)
     mart=engine.martingale_diagnostics();mtm=engine.mtm_check()

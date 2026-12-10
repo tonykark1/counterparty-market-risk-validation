@@ -16,21 +16,21 @@
 <tr>
 <td style="text-align: left;">Netted</td>
 <td style="text-align: right;">6.9938e+05</td>
-<td style="text-align: right;">6.3706e+05</td>
+<td style="text-align: right;">6.9623e+05</td>
 <td style="text-align: right;">1.0903e+07</td>
 <td style="text-align: right;">2.7744e+06</td>
 </tr>
 <tr>
 <td style="text-align: left;">CSA</td>
 <td style="text-align: right;">2.3971e+05</td>
-<td style="text-align: right;">3.7649e+05</td>
+<td style="text-align: right;">3.9734e+05</td>
 <td style="text-align: right;">2.2036e+06</td>
 <td style="text-align: right;">6.187e+05</td>
 </tr>
 <tr>
 <td style="text-align: left;">No netting</td>
 <td style="text-align: right;">7.9598e+06</td>
-<td style="text-align: right;">1.1321e+07</td>
+<td style="text-align: right;">1.1767e+07</td>
 <td style="text-align: right;">4.9238e+07</td>
 <td style="text-align: right;">1.7517e+07</td>
 </tr>
@@ -70,7 +70,7 @@
 <p>Independent analytic initial trade marks are reconciled to simulated t=0 marks. Discounted bond martingale results are supplied for every tested pair. These are implementation checks, not independent vendor price validation. Inspect errors relative to Monte Carlo standard errors as well as the 5bp average threshold; individual pairs can have larger noise.</p>
 <h2>Methodology and assumptions</h2>
 <p>Treasury par yields are bootstrapped to discount factors, not treated as zero rates. Single-curve Treasury discount/projection is a proxy; actual USD swaps require OIS and appropriate projection/market conventions. Hull-White sigma = 0.008928 rate units/sqrt(year), from 2023-2025 daily 1y Treasury changes. Mean reversion 0.10/year is assumed. This is <strong>historical-proxy calibration</strong>, not a fit to risk-neutral swaption prices. No illustrative swaption grid enters this run. Recovery 40%; corporate spread proxies used only for attached XVA calculations.</p>
-<p>Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life; EEPE is a running-maximum average over year one. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.</p>
+<p>Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life; EEPE is a running-maximum average over year one, with the Basel CRE53.13 weights Δt_k applied to effective EE at t_k. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.</p>
 <h2>Monte Carlo convergence</h2>
 <table>
 <thead>
