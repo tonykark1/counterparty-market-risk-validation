@@ -1,6 +1,6 @@
 # Data provenance, transformations and assumptions
 
-Snapshot cutoff: 31 December 2025. Retrieval metadata and byte-level SHA-256 hashes are in `data/manifest.json`. The committed upstream sample data are not substituted for the downloaded market data used in these runs.
+Snapshot cutoff: 31 December 2025. Retrieval metadata and snapshot checks (byte-level SHA-256 for the FRED and Treasury files; row count, first and last timestamp and adjusted-close sum for the Yahoo files) are in `data/manifest.json`. The committed upstream sample data are not substituted for the downloaded market data used in these runs.
 
 | Input | Provider / link | Transformation | Use and qualification |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Snapshot cutoff: 31 December 2025. Retrieval metadata and byte-level SHA-256 has
 | DBAA, DAAA | [FRED Baa](https://fred.stlouisfed.org/series/DBAA), [FRED Aaa](https://fred.stlouisfed.org/series/DAAA), source Moody’s | Latest common observation with 20y Treasury; subtract Treasury20 yield, divide by 100; 1bp floor | Broad long-maturity corporate bond-yield spread proxies. No CDS quote or named counterparty. Difference includes credit, liquidity, bond selection and maturity effects. Flat hazard = proxy spread/(1-recovery). |
 | EURUSD (USD per EUR) | [FRED DEXUSEU](https://fred.stlouisfed.org/series/DEXUSEU), Federal Reserve H.10 | Latest nonmissing observation by cutoff converts assumed EUR notionals to USD | Real exchange rate used in SA-CCR controlled FX portfolios; no observed derivative book. |
 
-Sources retain their respective rights. Yahoo and Moody's/FRED data are not redistributed in this repository: `fetch_data.py` downloads them and checks them against the hashes in `data/manifest.json`. Check the linked provider terms before publishing datasets or vendor material. Upstream source notices and licenses are retained where provided; `upstream_manifest.json` records provenance, not a new license.
+Sources retain their respective rights. Yahoo and Moody's/FRED data are not redistributed in this repository: `fetch_data.py` downloads them and checks them against the snapshot recorded in `data/manifest.json`. Yahoo rescales a fund's adjusted-close history after each new distribution, so the Yahoo level check can differ on a later download even though daily returns are unchanged. Check the linked provider terms before publishing datasets or vendor material. Upstream source notices and licenses are retained where provided; `upstream_manifest.json` records provenance, not a new license.
 
 ## Assumption inventory
 
@@ -34,6 +34,6 @@ Sources retain their respective rights. Yahoo and Moody's/FRED data are not redi
 
 ## Source code and standards
 
-The five starting repositories are linked in README and their exact commits recorded in `upstream_manifest.json`. Upstream calculations are reused through Python imports. The original code is preserved. New code is in the project entry points, `common.py`, the dashboard/workbook builders and integration tests.
+The five starting repositories are linked in README and their exact commits recorded in `upstream_manifest.json`. Upstream calculations are reused through Python imports. The original code is preserved. New code is in the project entry points, `common.py`, the dashboard builder and the integration tests. The SA-CCR formula workbook is committed prebuilt; the script that generated it is not part of this repository.
 
 Regulatory research references: [BCBS 2014 SA-CCR](https://www.bis.org/publ/bcbs279.htm), [2019 market-risk standard](https://www.bis.org/bcbs/publ/d457.htm), [consolidated framework CRE52](https://www.bis.org/basel_framework/chapter/CRE/52.htm), [MAR33](https://www.bis.org/basel_framework/chapter/MAR/33.htm). These references support methodology context. No jurisdiction-specific regulatory effective-date or approval opinion is offered.
