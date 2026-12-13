@@ -1,20 +1,24 @@
 # Counterparty and market risk validation suite
 
-Five model-validation studies on one consistent dataset: market risk (VaR/ES), counterparty exposure (EE/EPE/PFE), SA-CCR, CVA/xVA, and FRTB internal-model checks. Each study runs an open-source engine, then challenges it with independently coded benchmarks, as a validation team would. Historical data cutoff: **31 December 2025**.
+Five model-validation studies on one consistent dataset: market risk (VaR/ES), counterparty exposure (EE/EPE/PFE), SA-CCR, CVA/xVA, and FRTB internal-model checks. Each study runs an open-source engine, then challenges it with independently coded benchmarks, as a validation team would. Historical data cutoff: 31 December 2025.
 
-**Start with the offline dashboard:** open `index.html` in a browser. Every chart, scenario selector and table works without a server. Each tab links to its full validation report.
+The quickest way in is the offline dashboard: clone the repository and open `index.html` in a browser. Every chart, scenario selector and table works without a server, and each tab links to its full validation report. GitHub shows the HTML source rather than the page, so the Markdown reports linked below are the way to read the results online.
 
 ## Main results
 
 | Study | Headline | Report |
 |---|---|---|
-| Market risk | HS, EWMA and GJR-GARCH-t over 2,265 out-of-sample days: **every model fails at least one full-period coverage test.** HS has a plausible 99% exception count, but its exceptions cluster. FHS and GARCH-EVT pass at 97.5% but fail conditional coverage at 99%. | [01_market_risk](01_market_risk/REPORT.md) |
-| Counterparty exposure | Hull–White, 20,000 paths. Netted EPE **$699k**, CSA EPE **$240k**, no-netting EPE **$7.96m**. Initial marks reconcile to closed form. Bond martingale error 0.057 bp. A first-year EEPE boundary-weighting issue in the upstream engine was found and corrected ($724k to $637k). | [02_counterparty_exposure](02_counterparty_exposure/REPORT.md) |
-| SA-CCR | All 21 independent calculations reconcile within $0.00001, and so do the Excel formulas. SA-CCR EAD **$5.15m** against Monte Carlo EPE $699k on the same swap book, with the definitional difference explained. | [03_saccr](03_saccr/REPORT.md) |
-| CVA / xVA | Uncollateralised CVA **$84.7k**, CSA **$28.8k**. Bilateral CVA/DVA can show a net benefit on this book. The report explains why that is a sign convention, not a trading edge. | [04_xva](04_xva/REPORT.md) |
-| FRTB IMA | 10-day ES **$339k**, liquidity-adjusted **$356k**, stress-scaled **$766k**. **Overall WARN**: executable-price evidence and genuine bank HPL/RTPL are unavailable. | [05_frtb_validation](05_frtb_validation/REPORT.md) |
+| Market risk | HS, EWMA and GJR-GARCH-t over 2,265 out-of-sample days: every model fails at least one full-period coverage test (Kupiec or Christoffersen conditional coverage, 5% level). HS has a plausible 99% exception count, but its exceptions cluster. FHS and GARCH-EVT pass at 97.5% but fail conditional coverage at 99%. | [01_market_risk](01_market_risk/REPORT.md) |
+| Counterparty exposure | Hull–White, 20,000 paths. Netted EPE $699k, CSA EPE $240k, no-netting EPE $7.96m. Initial marks reconcile to closed form. Bond martingale error 0.057 bp. A first-year EEPE boundary-weighting issue in the upstream engine was found, and the netted first-year EEPE is reported with the horizon ending exactly at one year ($637k, against $724k with the inherited weights). | [02_counterparty_exposure](02_counterparty_exposure/REPORT.md) |
+| SA-CCR | All 21 independent calculations reconcile within $0.00001, and so do the Excel formulas. SA-CCR EAD $5.15m against Monte Carlo EPE $699k on the same swap book, with the definitional difference explained. | [03_saccr](03_saccr/REPORT.md) |
+| CVA / xVA | Uncollateralised unilateral CVA $84.7k, CSA $28.8k. Bilateral CVA/DVA can show a net benefit on this book. The report explains why that is a sign convention, not a trading edge. | [04_xva](04_xva/REPORT.md) |
+| FRTB IMA | 10-day ES $339k, liquidity-adjusted $356k, stress-scaled $766k. Overall opinion WARN, because executable-price evidence and genuine bank HPL/RTPL are unavailable. | [05_frtb_validation](05_frtb_validation/REPORT.md) |
 
 Each study also has one added challenge: volatility-regime coverage, rate-model sensitivity with paired Monte Carlo error, 10/20/40-day MPOR stresses, funding break-even spreads, and a 21-point injected-pricing-error grid for the PLA zones.
+
+![GJR-GARCH-t 99% VaR against realised daily loss, 2017-2025](01_market_risk/backtest.png)
+
+Out-of-sample 99% VaR from the GJR-GARCH-t model against the realised daily loss of the $10m ETF portfolio. Each forecast uses only the preceding 500 returns. The model records 40 exceptions against 22.65 expected, and they bunch in stress episodes (three each in February 2018, February 2020, March 2020 and April 2025), which is what the independence and conditional-coverage tests reject.
 
 ## Reproduce
 
@@ -27,13 +31,11 @@ python -m venv .venv
 .venv\Scripts\python -m pytest -q tests
 ```
 
-`run_all.py` first runs:
-- `fetch_upstream.py`, which clones the five upstream engines into `vendor/` at the commits pinned in `upstream_manifest.json`
-- `fetch_data.py`, which downloads the market data that can't be redistributed and checks it against the SHA-256 hashes in `data/manifest.json`.
+`run_all.py` first runs `fetch_upstream.py`, which clones the five upstream engines into `vendor/` at the commits pinned in `upstream_manifest.json`, and then `fetch_data.py`, which downloads the market data that cannot be redistributed and checks it against the snapshot recorded in `data/manifest.json` (SHA-256 for the Treasury and FRED files, row count, first and last date and the sum of adjusted closes for the Yahoo files). It then rebuilds all five studies, the reports and the dashboard. The tests need the same downloads, so run `run_all.py` (or the two fetch scripts) before `pytest`.
 
-It then rebuilds all five studies, the reports and the dashboard. Providers sometimes revise history, so a hash mismatch is reported, and a rerun may then differ slightly from the committed outputs.
+Providers revise history. Yahoo in particular rescales the whole adjusted-close history of a fund after each new distribution, so TLT and FXE will usually no longer match the snapshot sum. A uniform rescaling leaves daily returns, and therefore the results, essentially unchanged. The fetch step reports such a difference, and the snapshot test treats it as a warning rather than a failure.
 
-Random seed 20251112, with 20,000 antithetic paths. The exposure study is the heaviest step. `02_counterparty_exposure/exposure_paths.npz` (21 MB) is regenerated by the run rather than committed.
+Random seed 20251112, with 20,000 antithetic paths. After the downloads, the full rebuild takes about a minute on a laptop, and the exposure study is the heaviest step. `02_counterparty_exposure/exposure_paths.npz` (21 MB) is regenerated by the run rather than committed.
 
 `03_saccr/SA_CCR_calculation.xlsx` is a prebuilt formula workbook. Python regenerates its inputs in `workbook_inputs.json`, and the tests check its formulas and cached values.
 
@@ -51,13 +53,9 @@ The integrations, independent benchmarks, extensions, dashboard and tests in thi
 
 ## Data and assumptions
 
-**Real observations:**
-- Yahoo Finance adjusted ETF prices (SPY, TLT, GLD, FXE)
-- US Treasury par yield curves
-- FRED EURUSD
-- Moody's Aaa/Baa corporate yields via FRED
+The observed data are Yahoo Finance adjusted ETF prices (SPY, TLT, GLD, FXE), US Treasury par yield curves, the FRED EURUSD rate and Moody's Aaa/Baa corporate yields via FRED.
 
-**Assumptions:** ETF weights, swap trades and CSA terms, mean reversion, recovery, funding, flat credit-proxy hazards and wrong-way-risk beta. Treasury volatility is historical, not implied swaption volatility. Corporate-yield spreads are not CDS quotes. See [DATA_SOURCES.md](DATA_SOURCES.md) for every source, transformation and assumption.
+The following are assumptions: ETF weights, swap trades and CSA terms, mean reversion, recovery, funding, flat credit-proxy hazards and wrong-way-risk beta. Treasury volatility is historical, not implied swaption volatility. Corporate-yield spreads are not CDS quotes. See [DATA_SOURCES.md](DATA_SOURCES.md) for every source, transformation and assumption.
 
 The reports describe numerical validation against independently coded benchmarks. They are not signed institutional model-validation opinions, and the remaining limitations and remediation actions are kept in each report.
 
