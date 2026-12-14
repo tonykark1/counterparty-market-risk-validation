@@ -1,8 +1,18 @@
-# Counterparty and market risk validation suite
+# Counterparty and market risk validation
 
-Five model-validation studies on one consistent dataset: market risk (VaR/ES), counterparty exposure (EE/EPE/PFE), SA-CCR, CVA/xVA, and FRTB internal-model checks. Each study runs an open-source engine, then challenges it with independently coded benchmarks, as a validation team would. Historical data cutoff: 31 December 2025.
+Open `index.html` locally for the five interactive reports. The dashboard runs offline. For a fresh build, follow [Reproduce](#reproduce). The test suite requires the upstream engines and market inputs fetched during setup.
 
-The quickest way in is the offline dashboard: clone the repository and open `index.html` in a browser. Every chart, scenario selector and table works without a server, and each tab links to its full validation report. GitHub shows the HTML source rather than the page, so the Markdown reports linked below are the way to read the results online.
+## Check the one-year exposure
+
+Read `year` and `ee` from [the netted profile](02_counterparty_exposure/netted_profile.csv). Form the running maximum of `ee`, keep observations through year one and integrate over the retained grid. The reference result is $637,055. Computing weights on the full grid before filtering gives $724,071.
+
+Historical data end on 31 December 2025. The study extends [five open-source risk engines](https://github.com/tonykark1/counterparty-market-risk-validation/blob/3de6daa77f24204f98579433ddc408c623981301/upstream_manifest.json).
+
+![Headline chart](Headline.png)
+
+[Vector chart](Headline.pdf) · [Original evidence](https://github.com/tonykark1/counterparty-market-risk-validation/blob/3de6daa77f24204f98579433ddc408c623981301/02_counterparty_exposure/netted_profile.csv) · [Method](https://github.com/tonykark1/counterparty-market-risk-validation/blob/3de6daa77f24204f98579433ddc408c623981301/project2_exposure.py)
+
+Claude and Codex assisted throughout this study. Full author verification is pending.
 
 ## Main results
 
