@@ -4,6 +4,19 @@
 
 Open `index.html` locally for the five interactive reports. The dashboard runs offline. For a fresh build, follow [Reproduce](#reproduce). The test suite requires the upstream engines and market inputs fetched during setup.
 
+## Model card
+
+| | |
+|---|---|
+| Purpose | Independent validation of five open-source risk engines: market VaR/ES, counterparty exposure (EPE/EEPE/PFE), SA-CCR, CVA/xVA and FRTB IMA. |
+| Intended use | A worked example of model-validation practice: benchmarks, backtests, reconciliations and findings with evidence. |
+| Not for | Regulatory capital, limits or a signed validation opinion. The portfolio and swap book are hypothetical. |
+| Data | Yahoo Finance adjusted prices for SPY, TLT, GLD and FXE; US Treasury par curves; FRED EURUSD; Moody's Aaa/Baa via FRED. Downloaded at run time, not redistributed. |
+| Key assumptions | A $10m ETF portfolio, 500-day rolling windows, Hull-White rates with historical Treasury volatility, flat credit-proxy hazards, assumed CSA terms. |
+| Known weaknesses | No implied swaption volatility or CDS quotes; no bank HPL/RTPL for PLA; every VaR model fails a coverage test (findings F2, F3). |
+| Headline metrics | Netted first-year EEPE $637k (corrected from $724k); GJR-GARCH-t 40 exceptions at 99% against 22.65 expected; SA-CCR EAD $5.15m; FRTB 10-day ES $339k, opinion WARN. See [Main results](#main-results). |
+| Cross-check | All six VaR backtest verdicts and p-values match R's `rugarch::VaRTest` to 3.3e-14. See [Independent cross-check](#independent-cross-check). |
+
 ## Check the one-year exposure
 
 The committed exposure profile is enough to reproduce the headline counterparty number, with no download. Run this from the repository root with numpy and pandas installed:
@@ -64,6 +77,26 @@ Scope: a validation exercise on a hypothetical $10m ETF portfolio and a syntheti
 | F4 | Data | Yahoo rescales a fund's whole adjusted-close history after each distribution, so snapshot level checks fail on fresh downloads. | Medium | Mitigated. A level mismatch warns, while row counts and dates are checked exactly. | `test_data_snapshot_hashes` |
 | F5 | xVA | Bilateral CVA/DVA can show a net benefit on this book. This is the sign convention, not a trading edge. | Low | Mitigated. Explained in the report. | [04_xva/REPORT.md](04_xva/REPORT.md) |
 | F6 | Reproducibility | An artifact hash file listed untracked files and 22 stale hashes. | Low | Fixed. The file was removed. | `NEWS.md` |
+| F7 | Market risk | The Kupiec and Christoffersen conditional-coverage tests behind F2 were recomputed independently with R's `rugarch::VaRTest` from the committed daily forecasts. | Info | Verified. Exception counts are identical, p-values agree to 3.3e-14, and all six PASS/FAIL verdicts match. | `crosscheck/var_tests_rugarch.csv` |
+
+## Independent cross-check
+
+The market-risk backtest verdicts were recomputed with a second, widely used implementation. `crosscheck/var_tests_rugarch.R` reads the committed `01_market_risk/daily_forecasts.csv` and runs R's `rugarch::VaRTest` for each model and confidence level:
+
+```sh
+Rscript crosscheck/var_tests_rugarch.R      # needs the rugarch package, no download
+```
+
+| Model | Confidence | Exceptions (both) | Kupiec p, this repo | Kupiec p, `rugarch` | Conditional coverage p, this repo | Conditional coverage p, `rugarch` |
+|---|---:|---:|---:|---:|---:|---:|
+| EWMA | 97.5% | 71 | 0.06255 | 0.06255 | 0.04412 | 0.04412 |
+| GJR-t | 97.5% | 74 | 0.02544 | 0.02544 | 0.01054 | 0.01054 |
+| HS | 97.5% | 68 | 0.1376 | 0.1376 | 0.005769 | 0.005769 |
+| EWMA | 99% | 43 | 0.0001319 | 0.0001319 | 2.192e-05 | 2.192e-05 |
+| GJR-t | 99% | 40 | 0.0009451 | 0.0009451 | 8.330e-05 | 8.330e-05 |
+| HS | 99% | 24 | 0.7777 | 0.7777 | 0.0003554 | 0.0003554 |
+
+The largest p-value difference is 3.3e-14, and every model still fails at least one test at the 5% level. The check covers the backtest statistics, not the VaR forecasts themselves.
 
 ## Reproduce
 
