@@ -1,10 +1,32 @@
 # Counterparty and market risk validation
 
+[![tests](https://github.com/tonykark1/counterparty-market-risk-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/tonykark1/counterparty-market-risk-validation/actions/workflows/tests.yml) [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/counterparty-market-risk-validation/badges/coverage.json)](https://github.com/tonykark1/counterparty-market-risk-validation/actions/workflows/tests.yml)
+
 Open `index.html` locally for the five interactive reports. The dashboard runs offline. For a fresh build, follow [Reproduce](#reproduce). The test suite requires the upstream engines and market inputs fetched during setup.
 
 ## Check the one-year exposure
 
-Read `year` and `ee` from [the netted profile](02_counterparty_exposure/netted_profile.csv). Form the running maximum of `ee`, keep observations through year one and integrate over the retained grid. The reference result is $637,055. Computing weights on the full grid before filtering gives $724,071.
+The committed exposure profile is enough to reproduce the headline counterparty number, with no download. Run this from the repository root with numpy and pandas installed:
+
+```python
+import numpy as np, pandas as pd
+
+p = pd.read_csv("02_counterparty_exposure/netted_profile.csv")
+t = p["year"].to_numpy()
+eee = np.maximum.accumulate(p["ee"].to_numpy())  # effective expected exposure
+
+# Effective EPE over the first year: the trapezoid ends exactly at t = 1
+keep = t < 1.0
+x = np.r_[t[keep], 1.0]
+y = np.r_[eee[keep], np.interp(1.0, t, eee)]
+print(f"Netted one-year EEPE: ${np.trapezoid(y, x) / (x[-1] - x[0]):,.0f}")
+```
+
+```text
+Netted one-year EEPE: $637,055
+```
+
+Keeping the upstream engine's full-grid weights after cutting the grid at one year gives $724,071 instead (finding F1 below).
 
 Historical data end on 31 December 2025. The study extends [five open-source risk engines](https://github.com/tonykark1/counterparty-market-risk-validation/blob/3de6daa77f24204f98579433ddc408c623981301/upstream_manifest.json).
 
@@ -29,6 +51,19 @@ Each study also has one added challenge: volatility-regime coverage, rate-model 
 ![GJR-GARCH-t 99% VaR against realised daily loss, 2017-2025](01_market_risk/backtest.png)
 
 Out-of-sample 99% VaR from the GJR-GARCH-t model against the realised daily loss of the $10m ETF portfolio. Each forecast uses only the preceding 500 returns. The model records 40 exceptions against 22.65 expected, and they bunch in stress episodes (three each in February 2018, February 2020, March 2020 and April 2025), which is what the independence and conditional-coverage tests reject.
+
+## Validation findings
+
+Scope: a validation exercise on a hypothetical $10m ETF portfolio and a synthetic swap book, using public market data and five open-source engines. It is not an institutional model-validation opinion. Remaining limitations are listed in each study's report and in [Data and assumptions](#data-and-assumptions).
+
+| ID | Area | Finding | Severity | Status | Evidence |
+|---|---|---|---|---|---|
+| F1 | Counterparty exposure | The upstream engine kept full-grid trapezoid weights after truncating the profile at one year, overstating netted first-year EEPE ($724k against $637k). | High | Fixed in this study's wrapper. The upstream engine is unchanged. | `test_first_year_horizon_is_explicit`, `test_horizon_average_does_not_borrow_future_interval_weights` |
+| F2 | Market risk | Every VaR model fails at least one full-period coverage test. GJR-GARCH-t has 40 exceptions at 99% against 22.65 expected, clustered in stress episodes. | High | Open, accepted. Reported as the validation outcome. | [01_market_risk/REPORT.md](01_market_risk/REPORT.md), `01_market_risk/validation.csv` |
+| F3 | FRTB IMA | No executable prices or bank HPL/RTPL are available, so P&L attribution cannot be confirmed. | Medium | Open, accepted. Overall opinion WARN. | [05_frtb_validation/REPORT.md](05_frtb_validation/REPORT.md), `test_pla_zone_boundaries` |
+| F4 | Data | Yahoo rescales a fund's whole adjusted-close history after each distribution, so snapshot level checks fail on fresh downloads. | Medium | Mitigated. A level mismatch warns, while row counts and dates are checked exactly. | `test_data_snapshot_hashes` |
+| F5 | xVA | Bilateral CVA/DVA can show a net benefit on this book. This is the sign convention, not a trading edge. | Low | Mitigated. Explained in the report. | [04_xva/REPORT.md](04_xva/REPORT.md) |
+| F6 | Reproducibility | An artifact hash file listed untracked files and 22 stale hashes. | Low | Fixed. The file was removed. | `NEWS.md` |
 
 ## Reproduce
 

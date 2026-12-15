@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Counterparty and market risk validation"
+type: software
+authors:
+  - family-names: Karkantzelis
+    given-names: Antonios
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/tonykark1/counterparty-market-risk-validation"
+keywords: [market risk, counterparty credit risk, SA-CCR, CVA, FRTB, model validation]
