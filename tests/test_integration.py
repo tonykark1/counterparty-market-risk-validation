@@ -89,10 +89,13 @@ def test_exposure_saved_diagnostics():
 
 def test_data_snapshot_hashes():
     from fetch_data import matches
-    import warnings
+    import os,warnings
     m=json.loads((ROOT/'data'/'manifest.json').read_text());assert len(m)==10
     for item in m:
         path=RAW/item['file']
+        # CI sets ALLOW_MISSING_DATA=1 because FRED often times out from GitHub runners.
+        if not path.exists() and os.environ.get('ALLOW_MISSING_DATA')=='1':
+            warnings.warn(f"{item['file']}: not downloaded, snapshot check skipped");continue
         if 'series_check' not in item:
             assert matches(item,path),item['file'];continue
         # Yahoo rescales a fund's whole adjusted-close history after each new

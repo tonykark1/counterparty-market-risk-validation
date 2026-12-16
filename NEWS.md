@@ -1,5 +1,9 @@
 # News
 
+## Unreleased
+
+- CI caches the downloaded market data and runs `fetch_data.py --allow-missing`, so a FRED timeout on a GitHub runner skips only the two Moody's snapshot checks instead of failing the run. Local runs still require every file.
+
 ## v0.1.0 (2026-12-15)
 
 First tagged release of the five-study validation suite: market risk, counterparty exposure, SA-CCR, CVA/xVA and FRTB IMA.

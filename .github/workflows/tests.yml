@@ -16,11 +16,19 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: pip install -r requirements.txt pytest-cov
+      - name: Restore downloaded market data
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: market-data-${{ hashFiles('data/manifest.json') }}-${{ github.run_id }}
+          restore-keys: market-data-${{ hashFiles('data/manifest.json') }}-
       - name: Fetch pinned upstream engines and market data
         run: |
           python fetch_upstream.py
-          python fetch_data.py
+          python fetch_data.py --allow-missing
       - name: Tests with coverage
+        env:
+          ALLOW_MISSING_DATA: '1'
         run: |
           python -m pytest -q tests --cov --cov-report=term --cov-report=json:coverage.json
           python -c "import json;print(round(json.load(open('coverage.json'))['totals']['percent_covered']))" > coverage-pct.txt

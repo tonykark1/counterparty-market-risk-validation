@@ -10,6 +10,10 @@ download. They are checked instead by date count, first/last timestamp and
 the sum of adjusted closes (relative tolerance 1e-5). Other files are checked
 by SHA-256. Providers can revise history; any difference is reported, and
 reruns may then differ slightly from the committed outputs.
+
+`python fetch_data.py --allow-missing` keeps going when a download still fails
+after its retries, and lists the missing files. CI uses it because FRED often
+times out from GitHub-hosted runners; the full pipeline still needs every file.
 """
 import hashlib, json, sys, time
 from pathlib import Path
@@ -44,20 +48,29 @@ def matches(row, path):
     return hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256']
 
 
-def main():
+def main(allow_missing=False):
     RAW.mkdir(parents=True, exist_ok=True)
-    changed = []
+    changed, missing = [], []
     for row in json.loads((ROOT / 'data' / 'manifest.json').read_text()):
         path = RAW / row['file']
         if not path.exists():
-            download(row['url'], path)
+            try:
+                download(row['url'], path)
+            except requests.RequestException as err:
+                if not allow_missing:
+                    raise
+                missing.append(row['file'])
+                print(f"{row['file']:20s} NOT DOWNLOADED ({type(err).__name__})", flush=True)
+                continue
         ok = matches(row, path)
         if not ok:
             changed.append(row['file'])
         print(f"{row['file']:20s} {'matches snapshot' if ok else 'DIFFERS FROM 2026-11-12 SNAPSHOT'}", flush=True)
     if changed:
         print('Provider data changed since the snapshot; reruns may not match the committed outputs exactly.', file=sys.stderr)
+    if missing:
+        print('Missing after retries: ' + ', '.join(missing) + '. Steps that read these files will not run.', file=sys.stderr)
 
 
 if __name__ == '__main__':
-    main()
+    main(allow_missing='--allow-missing' in sys.argv[1:])
