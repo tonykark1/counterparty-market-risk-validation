@@ -23,7 +23,7 @@ Independent analytic initial trade marks are reconciled to simulated t=0 marks. 
 ## Methodology and assumptions
 Treasury par yields are bootstrapped to discount factors, not treated as zero rates. Single-curve Treasury discount/projection is a proxy. Actual USD swaps require OIS and appropriate projection/market conventions. Hull-White sigma = 0.008928 rate units/sqrt(year), from 2023-2025 daily 1y Treasury changes. Mean reversion 0.10/year is assumed. This is **historical-proxy calibration**, not a fit to risk-neutral swaption prices. No illustrative swaption grid enters this run. Recovery 40%. Corporate spread proxies used only for attached XVA calculations.
 
-Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR; 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life. EEPE is a running-maximum average over year one. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.
+Netting occurs before CSA. Symmetric $1m threshold, $100k MTA, 10-business-day MPOR. 20,000 antithetic paths, seed 20251112. Horizon grid includes payments, resets and MPOR lookbacks. PFE confidence 97.5%. EPE is the trapezoidal time average over full life. EEPE is a running-maximum average over year one. CSA scenarios sweep thresholds and MPOR using common paths. Replacement-cost exposures exclude settlement cash flows inside the closeout window.
 
 ## Monte Carlo convergence
 |   n_paths |   horizon |   pfe_mean |   single_run_pfe_sd |   eight_run_mean_se |   relative_error_pct |

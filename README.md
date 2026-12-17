@@ -11,10 +11,10 @@ Open `index.html` locally for the five interactive reports. The dashboard runs o
 | Purpose | Independent validation of five open-source risk engines: market VaR/ES, counterparty exposure (EPE/EEPE/PFE), SA-CCR, CVA/xVA and FRTB IMA. |
 | Intended use | A worked example of model-validation practice: benchmarks, backtests, reconciliations and findings with evidence. |
 | Not for | Regulatory capital, limits or a signed validation opinion. The portfolio and swap book are hypothetical. |
-| Data | Yahoo Finance adjusted prices for SPY, TLT, GLD and FXE; US Treasury par curves; FRED EURUSD; Moody's Aaa/Baa via FRED. Downloaded at run time, not redistributed. |
+| Data | Yahoo Finance adjusted prices for SPY, TLT, GLD and FXE, US Treasury par curves, FRED EURUSD, and Moody's Aaa/Baa via FRED. Downloaded at run time, not redistributed. |
 | Key assumptions | A $10m ETF portfolio, 500-day rolling windows, Hull-White rates with historical Treasury volatility, flat credit-proxy hazards, assumed CSA terms. |
-| Known weaknesses | No implied swaption volatility or CDS quotes; no bank HPL/RTPL for PLA; every VaR model fails a coverage test (findings F2, F3). |
-| Headline metrics | Netted first-year EEPE $637k (corrected from $724k); GJR-GARCH-t 40 exceptions at 99% against 22.65 expected; SA-CCR EAD $5.15m; FRTB 10-day ES $339k, opinion WARN. See [Main results](#main-results). |
+| Known weaknesses | No implied swaption volatility or CDS quotes. No bank HPL/RTPL for PLA. Every VaR model fails a coverage test (findings F2, F3). |
+| Headline metrics | Netted first-year EEPE $637k (corrected from $724k). GJR-GARCH-t has 40 exceptions at 99% against 22.65 expected. SA-CCR EAD $5.15m. FRTB 10-day ES $339k, opinion WARN. See [Main results](#main-results). |
 | Cross-check | All six VaR backtest verdicts and p-values match R's `rugarch::VaRTest` to 3.3e-14. See [Independent cross-check](#independent-cross-check). |
 
 ## Check the one-year exposure
