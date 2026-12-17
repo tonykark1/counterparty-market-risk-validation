@@ -29,6 +29,9 @@ def main():
         dest = VENDOR / name
         if not dest.exists():
             git('clone', '--quiet', f'https://github.com/{OWNERS[name]}/{name}.git', str(dest))
+        # An upstream history rewrite can leave the pinned commit off every branch.
+        # GitHub still serves it by hash, so fetch it directly before checking out.
+        git('fetch', '--quiet', 'origin', commit, cwd=dest)
         git('-c', 'advice.detachedHead=false', 'checkout', '--quiet', commit, cwd=dest)
         head = git('rev-parse', 'HEAD', cwd=dest)
         if head != commit:
