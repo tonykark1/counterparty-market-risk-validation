@@ -5,12 +5,31 @@ from riskengine import volatility as vol
 from riskengine.var_models import historical,garch_t
 from riskengine.backtest import kupiec_pof,christoffersen_independence,christoffersen_cc,fz0_loss
 
+def rolling_gjr(r, window):
+    """Lagged training windows. Each run owns its state and refits every 20 origins."""
+    params = used = None
+    for i in range(window, len(r)):
+        win = r.iloc[i-window:i]
+        if (i - window) % 20 == 0:
+            params = used = None
+        fc, params, used = vol.forecast(win, 'GJR-GARCH', 't', params=params, used_spec=used)
+        yield i, win, fc, used
+
+
+def coverage_scores(g, cl):
+    """Score only the rows admitted by the caller's missing forecast policy."""
+    returns = g.realized_return.to_numpy()
+    var = g['var'].to_numpy()
+    hit = returns < -var
+    ku = kupiec_pof(hit, 1-cl).pvalue
+    cc = christoffersen_cc(hit, 1-cl).pvalue
+    loss = fz0_loss(returns, var, g.es.to_numpy(), 1-cl)
+    return hit, ku, cc, loss
+
+
 def forecasts(r,window=500):
-    rows=[];state=(None,None)
-    for i in range(window,len(r)):
-        win=r.iloc[i-window:i]
-        if (i-window)%20==0:state=(None,None)
-        fc,params,used=vol.forecast(win,'GJR-GARCH','t',params=state[0],used_spec=state[1]);state=(params,used)
+    rows = []
+    for i, win, fc, used in rolling_gjr(r, window):
         # Zero-mean EWMA, initialised inside each rolling window, lambda fixed ex ante.
         h=float(np.mean(win.iloc[:30]**2))
         for x in win.iloc[30:]:h=.94*h+.06*x*x
@@ -28,9 +47,9 @@ def main():
     f=forecasts(r);f.to_csv(out/'daily_forecasts.csv',index=False)
     summary=[]
     for (model,cl),g in f.groupby(['model','confidence']):
-        hit=g.realized_return.to_numpy() < -g['var'].to_numpy()
-        ku=kupiec_pof(hit,1-cl);ind=christoffersen_independence(hit);cc=christoffersen_cc(hit,1-cl)
-        summary.append(dict(model=model,confidence=cl,days=len(g),exceptions=int(hit.sum()),kupiec_p=ku.pvalue,independence_p=ind.pvalue,conditional_coverage_p=cc.pvalue,FZ0=fz0_loss(g.realized_return.to_numpy(),g['var'].to_numpy(),g.es.to_numpy(),1-cl),finding='FAIL' if min(ku.pvalue,cc.pvalue)<.05 else 'PASS'))
+        hit, ku, cc, loss = coverage_scores(g, cl)
+        ind = christoffersen_independence(hit)
+        summary.append(dict(model=model,confidence=cl,days=len(g),exceptions=int(hit.sum()),kupiec_p=ku,independence_p=ind.pvalue,conditional_coverage_p=cc,FZ0=loss,finding='FAIL' if min(ku,cc)<.05 else 'PASS'))
     s=pd.DataFrame(summary);s.to_csv(out/'validation.csv',index=False)
     latest=f[f.date==f.date.max()].copy();latest['VaR_USD']=latest['var']*NAV;latest['ES_USD']=latest.es*NAV
     latest.to_csv(out/'last_scored_daily_report.csv',index=False)

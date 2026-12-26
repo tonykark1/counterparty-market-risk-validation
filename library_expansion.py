@@ -17,13 +17,10 @@ def append_report(folder,title,body):
     p.write_text(text+LIB_MARKER+f'\n## Library expansion - {title}\n\nAdded 19 November 2026; original historical cutoff retained.\n\n'+body,encoding='utf8')
 
 def tail_forecasts(r,window=500):
-    from project1_market import vol
+    from project1_market import rolling_gjr
     from riskengine.var_models import fhs,fit_gpd,garch_evt_from_fit
-    rows=[];state=(None,None)
-    for i in range(window,len(r)):
-        win=r.iloc[i-window:i]
-        if (i-window)%20==0:state=(None,None)
-        fc,params,used=vol.forecast(win,'GJR-GARCH','t',params=state[0],used_spec=state[1]);state=(params,used)
+    rows = []
+    for i, win, fc, used in rolling_gjr(r, window):
         # One daily tail fit, reused for matching VaR/ES confidence pairs.
         fit=None;error=''
         try:fit=fit_gpd(-fc.std_resid,.90)
@@ -36,15 +33,15 @@ def tail_forecasts(r,window=500):
     return pd.DataFrame(rows)
 
 def market():
-    from project1_market import kupiec_pof,christoffersen_cc,fz0_loss
+    from project1_market import coverage_scores
     from riskengine import copula,attribution,estimation
     out=ROOT/'01_market_risk';_,R=market_data();r=R@WEIGHTS
     f=tail_forecasts(r);f.to_csv(out/'additional_model_forecasts.csv',index=False)
     old=pd.read_csv(out/'daily_forecasts.csv',parse_dates=['date']);combined=pd.concat([old.assign(status='OK'),f],ignore_index=True);rows=[]
     for (model,cl),g in combined.groupby(['model','confidence']):
-        valid=g.status.eq('OK') & np.isfinite(g[['var','es']]).all(axis=1);ok=g[valid];hit=ok.realized_return.to_numpy() < -ok['var'].to_numpy()
-        ku=kupiec_pof(hit,1-cl);cc=christoffersen_cc(hit,1-cl)
-        rows.append(dict(model=model,confidence=cl,forecast_days=len(g),valid_days=len(ok),unavailable_days=int((~valid).sum()),exceptions=int(hit.sum()),kupiec_p=ku.pvalue,conditional_coverage_p=cc.pvalue,FZ0=fz0_loss(ok.realized_return.to_numpy(),ok['var'].to_numpy(),ok.es.to_numpy(),1-cl),finding='FAIL' if min(ku.pvalue,cc.pvalue)<.05 else 'WARN' if not valid.all() else 'PASS'))
+        valid=g.status.eq('OK') & np.isfinite(g[['var','es']]).all(axis=1);ok=g[valid]
+        hit, ku, cc, loss = coverage_scores(ok, cl)
+        rows.append(dict(model=model,confidence=cl,forecast_days=len(g),valid_days=len(ok),unavailable_days=int((~valid).sum()),exceptions=int(hit.sum()),kupiec_p=ku,conditional_coverage_p=cc,FZ0=loss,finding='FAIL' if min(ku,cc)<.05 else 'WARN' if not valid.all() else 'PASS'))
     summary=pd.DataFrame(rows);summary.to_csv(out/'expanded_model_validation.csv',index=False)
     model=copula.fit_t_copula(R.iloc[-500:].to_numpy());scenarios=copula.simulate(model,50000,np.random.default_rng(SEED))
     losses=-(scenarios@WEIGHTS);snap=[]
@@ -157,7 +154,7 @@ def margin_capital():
         ref=float(np.sum(avgD*ead_proxy*.08*coc*dt));rows.append(dict(scenario='Shared assumed runoff',measure='KVA proxy',funding_spread_bp=np.nan,cost_of_capital=coc,library_value=native,independent_value=ref,difference=abs(native-ref)))
     result=pd.DataFrame(rows);out=ROOT/'04_xva';result.to_csv(out/'native_mva_kva.csv',index=False);pd.concat(profiles).to_csv(out/'native_margin_capital_profiles.csv',index=False)
     for fn in ['collateral.im.InitialMargin.calculate','xva.mva.MVACalculator.calculate','xva.kva.KVACalculator.calculate']:use('xva-calculator',fn,'04_xva/native_mva_kva.csv','Explicit simple-IM and assumed-capital-runoff cost illustrations; not SIMM or regulatory capital forecasts')
-    append_report('04_xva','native initial margin, MVA and KVA calculators',f'''Three further library calculators are now exercised. **InitialMargin** uses its simple method: IM=1.5×EE of the supplied exposure matrix. **MVACalculator** funds that deterministic proxy profile at assumed 25/50/100bp. CSA inputs therefore generate a residual-exposure-based IM proxy, not a contractual determination of posted IM. No SIMM, cleared-margin, actual 10-day P&L-change calibration or eligible-margin treatment is claimed.
+    append_report('04_xva','native initial margin, MVA and KVA calculators',f'''Three further library calculators are now exercised. **InitialMargin** uses its simple method: IM=1.5Ã—EE of the supplied exposure matrix. **MVACalculator** funds that deterministic proxy profile at assumed 25/50/100bp. CSA inputs therefore generate a residual-exposure-based IM proxy, not a contractual determination of posted IM. No SIMM, cleared-margin, actual 10-day P&L-change calibration or eligible-margin treatment is claimed.
 
 **KVACalculator** uses the original same-swap-book SA-CCR EAD at inception, scaled by surviving gross swap notional as trades mature; this is an assumed EAD runoff profile, not future recalculated SA-CCR. Capital ratio8% and hurdle8/10/12% are explicit assumptions; the ratio is simply applied to EAD, without a separately derived counterparty risk weight or full capital stack. Expected discount factors fund the deterministic assumed profiles. These proxy costs are reported separately rather than added to a supposed all-in fair value.
 
