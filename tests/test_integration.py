@@ -115,3 +115,15 @@ def test_workbook_has_formulas_and_cached_reconciliations():
     for sh in vals:
         for row in sh:
             for cell in row:assert cell.data_type!='e',f'{sh.title}!{cell.coordinate}: {cell.value}'
+
+
+def test_eepe_under_three_weightings():
+    import numpy as np, pandas as pd
+    from pathlib import Path
+    from project2_exposure import basel_effective_epe, horizon_average
+    p = pd.read_csv(Path(__file__).parents[1] / "02_counterparty_exposure" / "netted_profile.csv")
+    t, e = p.year.to_numpy(), np.maximum.accumulate(p.ee.to_numpy())
+    w = np.zeros(len(t)); w[1:] += np.diff(t) / 2; w[:-1] += np.diff(t) / 2; k = t <= 1 + 1e-12
+    assert round(horizon_average(t, e, 1.0)) == 637055
+    assert round(basel_effective_epe(t, e)) == 696230
+    assert round(float((e[k] * w[k]).sum() / w[k].sum())) == 724071

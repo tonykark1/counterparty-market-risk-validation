@@ -50,6 +50,12 @@ def horizon_average(times,values,horizon):
     x=np.r_[times[mask],end];y=np.r_[values[mask],np.interp(end,times,values)]
     return float(np.trapezoid(y,x)/(end-times[0]))
 
+def basel_effective_epe(times,values,horizon=1.0):
+    """CRE53.13 weights: each effective EE times the interval before it, up to the horizon."""
+    times=np.asarray(times,dtype=float);values=np.asarray(values,dtype=float);end=min(float(horizon),float(times[-1]));mask=times<end
+    x=np.r_[times[mask],end];y=np.r_[values[mask],np.interp(end,times,values)]
+    return float(np.sum(y[1:]*np.diff(x))/(end-times[0]))
+
 def main():
     out=directory('02_counterparty_exposure');curve,sigma,s,own,meta=inputs();write_json(out/'inputs.json',meta)
     print('Building 20,000-path Hull-White engine',flush=True)

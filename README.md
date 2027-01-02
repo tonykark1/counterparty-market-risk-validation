@@ -39,7 +39,7 @@ print(f"Netted one-year EEPE: ${np.trapezoid(y, x) / (x[-1] - x[0]):,.0f}")
 Netted one-year EEPE: $637,055
 ```
 
-Keeping the upstream engine's full-grid weights after cutting the grid at one year gives $724,071 instead (finding F1 below).
+Keeping the upstream engine's full-grid weights after cutting the grid at one year gives $724,071 instead (finding F1 below). The Basel weights of CRE53.13, each value times the interval before it, give $696,230. The engine is therefore 4% too high against the Basel weights and 14% too high against the trapezoid. The gap between the two is large because the profile doubles exactly at one year.
 
 Historical data end on 31 December 2025. The study extends [five open-source risk engines](https://github.com/tonykark1/counterparty-market-risk-validation/blob/3de6daa77f24204f98579433ddc408c623981301/upstream_manifest.json).
 
@@ -71,7 +71,7 @@ Scope: a validation exercise on a hypothetical $10m ETF portfolio and a syntheti
 
 | ID | Area | Finding | Severity | Status | Evidence |
 |---|---|---|---|---|---|
-| F1 | Counterparty exposure | The upstream engine kept full-grid trapezoid weights after truncating the profile at one year, overstating netted first-year EEPE ($724k against $637k). | High | Fixed in this study's wrapper. The upstream engine is unchanged. | `test_first_year_horizon_is_explicit`, `test_horizon_average_does_not_borrow_future_interval_weights` |
+| F1 | Counterparty exposure | The upstream engine kept full-grid trapezoid weights after truncating the profile at one year, overstating netted first-year EEPE ($724k against $637k with the trapezoid and $696k with the Basel weights). | High | Fixed in this study's wrapper. The upstream engine is unchanged. | `test_first_year_horizon_is_explicit`, `test_horizon_average_does_not_borrow_future_interval_weights` |
 | F2 | Market risk | Every VaR model fails at least one full-period coverage test. GJR-GARCH-t has 40 exceptions at 99% against 22.65 expected, clustered in stress episodes. | High | Open, accepted. Reported as the validation outcome. | [01_market_risk/REPORT.md](01_market_risk/REPORT.md), `01_market_risk/validation.csv` |
 | F3 | FRTB IMA | No executable prices or bank HPL/RTPL are available, so P&L attribution cannot be confirmed. | Medium | Open, accepted. Overall opinion WARN. | [05_frtb_validation/REPORT.md](05_frtb_validation/REPORT.md), `test_pla_zone_boundaries` |
 | F4 | Data | Yahoo rescales a fund's whole adjusted-close history after each distribution, so snapshot level checks fail on fresh downloads. | Medium | Mitigated. A level mismatch warns, while row counts and dates are checked exactly. | `test_data_snapshot_hashes` |
